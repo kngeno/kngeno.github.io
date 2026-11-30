@@ -158,6 +158,9 @@
         }
         
         /* Tab Navigation Styling */
+        @media (max-width: 640px) {
+            .tab-link { padding: 0.6rem 0.8rem !important; font-size: 0.875rem; }
+        }
         .tab-link {
             transition: all 0.3s ease;
             position: relative;
@@ -217,6 +220,9 @@
             display: flex;
             gap: 0.5rem;
             z-index: 20; /* Ensure it is above header content */
+        }
+        @media (max-width: 640px) {
+            .color-picker { position: static; margin-top: 15px; }
         }
         .color-swatch {
             width: 24px;
@@ -317,7 +323,7 @@
 
     <div class="gis-background"></div>
 
-    <div class="flex justify-end space-x-4 mb-4">
+    <div class="flex flex-wrap justify-end gap-4 mb-4">
         <div class="color-picker" id="color-picker">
             <div class="color-swatch bg-blue-500 theme-blue" data-theme="theme-blue"></div>
             <div class="color-swatch bg-teal-500 theme-teal" data-theme="theme-teal"></div>
@@ -336,8 +342,8 @@
     
     <header class="text-center mb-12 header-content py-8 rounded-lg">
         <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-2">NG'ENO KEVIN KIPYEGON</h1>
-        <h2 class="text-xl sm:text-2xl font-semibold text-blue-600">Geospatial Developer & Data Solutions Specialist</h2>
-        <div class="flex justify-center items-center space-x-4 mt-4 text-sm sm:text-base">
+        <h2 class="text-xl sm:text-2xl font-semibold text-blue-600">AI Adoption Lead · Geospatial Developer & Data Solutions Specialist</h2>
+        <div class="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 mt-4 text-sm sm:text-base">
             <div class="flex items-center space-x-1 text-gray-700">
                 <img src="resources/images/index_html_2c7d84d5fd131477.png" loading="lazy" name="Image1" class="w-5 h-5" alt="Phone Icon">
                 <span>+254 719 471 625</span>
@@ -357,8 +363,9 @@
         </div>
     </header>
     
-    <nav class="flex justify-center mb-12 rounded-full nav-container p-2">
-        <a href="#work-portfolio" class="tab-link active">Work Portfolio</a>
+    <nav class="flex flex-wrap justify-center mb-12 rounded-3xl sm:rounded-full nav-container p-2">
+        <a href="#ai-work" class="tab-link active">AI Work</a>
+        <a href="#work-portfolio" class="tab-link">Work Portfolio</a>
         <a href="#projects" class="tab-link">Projects</a>
         <a href="#startup" class="tab-link">Start Up</a>
         <a href="#resume" class="tab-link">Resume</a>
@@ -366,6 +373,175 @@
     </nav>
 
     <main class="max-w-7xl mx-auto">
+        <section id="ai-work" class="section-content p-8 mb-12">
+            <h3 class="text-3xl font-bold text-gray-900 mb-6 border-b-2 border-blue-600 pb-2">AI Work &amp; Training</h3>
+            <p class="text-gray-700 mb-4">AI tools and workflows I have built and the training I delivered with them. Each card states what the AI does, what stays with people, and how teams were trained to use it.</p>
+            <p class="text-gray-700 mb-8 text-sm"><span class="font-semibold">Training approach:</span> every role included training, tailored to the audience (managers, technical officers, field staff, government counterparts, university staff and users with limited formal education) in language, pace and format. <span class="font-semibold">Privacy:</span> custom GPTs, Claude Projects and agents built for client organisations are private to their accounts, so they are shown here as screenshots only.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card bg-gray-50 rounded-lg shadow-md overflow-hidden">
+                    <img src="resources/images/ai-ifad-geoai-pipeline.jpg" loading="lazy" onclick="openLightbox(this)" class="project-image" alt="IFAD GeoAI road pipeline: Overture, Airbus imagery, SAM3">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-blue-600 mb-2">IFAD Investment Validation Tool &amp; GeoAI Road Check</h4>
+                        <p class="text-sm text-gray-500 mb-4">January – August 2026: IFAD (via infom consulting) · Multi-team, 90+ country portfolio</p>
+                        <p class="text-gray-700 mb-3">A staged validation workflow for investment locations submitted by country project units, reviewed by IFAD Technical Officers and published as map layers.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">AI does:</span> Checks geometry, boundaries, ProjectID and duplicates; compares roads with Overture Maps and runs Airbus imagery and SAM3 segmentation only when coverage is low.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">People keep:</span> Officers approve, reject or override every flag. The model never approves.</p>
+                        <p class="text-gray-700 text-sm mb-4"><span class="font-semibold">Training:</span> PMU staff and Technical Officers on the platform, AI prompts for checks and reporting, and the API for automated submissions; Quick Start and role-by-role guides.</p>
+                        <div class="text-sm">
+                            <p class="font-semibold text-gray-800">Tools:</p>
+                            <span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Human-in-the-loop</span>
+                            <span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Multi-team workflow</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Python</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Django</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">PostGIS</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">SAM3</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Airbus OneAtlas API</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Overture Maps</span>
+                            <span class="inline-block bg-green-100 text-green-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Training &amp; handoff</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card bg-gray-50 rounded-lg shadow-md overflow-hidden">
+                    <img src="resources/images/ai-uptrace-assistant.jpg" loading="lazy" onclick="openLightbox(this)" class="project-image" alt="UpTrace administrator assistant calling list_routes">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-blue-600 mb-2">UpTrace: Role-Scoped AI Assistant</h4>
+                        <p class="text-sm text-gray-500 mb-4">September – October 2026: Geotechsys Africa · Product + reusable pattern</p>
+                        <p class="text-gray-700 mb-3">A school-transport safety platform with live GPS tracking, geofenced safe zones and SOS alerts, plus an in-app assistant for each role.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">AI does:</span> Answers and acts through 56 function-calling tools: 41 for administrators, 8 for parents, 7 for drivers.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">People keep:</span> Access is decided in code before the model runs, so a parent’s assistant has no admin tools whatever the prompt says. Every conversation is logged.</p>
+                        <p class="text-gray-700 text-sm mb-4"><span class="font-semibold">Training:</span> Team and partner users on the platform, prompt writing for the assistants, and Gemini and Claude API use for automation; a test-query guide before release.</p>
+                        <div class="text-sm">
+                            <p class="font-semibold text-gray-800">Tools:</p>
+                            <span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Child safeguarding</span>
+                            <span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Role-based access</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Gemini function calling</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Django Channels</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">PostGIS</span>
+                            <span class="inline-block bg-green-100 text-green-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Prompt &amp; API training</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card bg-gray-50 rounded-lg shadow-md overflow-hidden">
+                    <img src="resources/images/ai-rootmaps-assistant.jpg" loading="lazy" onclick="openLightbox(this)" class="project-image" alt="RootMaps map owner assistant on a 200-point map">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-blue-600 mb-2">RootMaps: Permission-Aware Map Assistant</h4>
+                        <p class="text-sm text-gray-500 mb-4">September – October 2026: Geotechsys Africa · Pattern reuse</p>
+                        <p class="text-gray-700 mb-3">A community app for tracing where families, peoples, breeds and migrations come from, as points on a map with collaborators and visibility levels.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">AI does:</span> Map owners’ assistants create maps, add points, manage collaborators and change visibility.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">People keep:</span> Editors and viewers get guidance-only assistants with no write tools, so the assistant never does more than the person using it.</p>
+                        <p class="text-gray-700 text-sm mb-4"><span class="font-semibold">Training:</span> Reused the UpTrace assistant pattern as a template rather than rebuilding it.</p>
+                        <div class="text-sm">
+                            <p class="font-semibold text-gray-800">Tools:</p>
+                            <span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Reusable pattern</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Gemini function calling</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Django</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Leaflet</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card bg-gray-50 rounded-lg shadow-md overflow-hidden">
+                    <img src="resources/images/ai-shambaplan-assistant.jpg" loading="lazy" onclick="openLightbox(this)" class="project-image" alt="Shambaplan Farm Planning Assistant answering a companion-planting question">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-blue-600 mb-2">Shambaplan: Adaptive Farm Advisor</h4>
+                        <p class="text-sm text-gray-500 mb-4">September – October 2026: Geotechsys Africa · Product</p>
+                        <p class="text-gray-700 mb-3">A map-based farm-planning system for smallholders, commercial farms, CBOs and NGOs.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">AI does:</span> Gives advice whose depth adapts across eight profiles based on plan level and community reputation.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">People keep:</span> Advice that must be consistent (companion planting, pest traps, crop rotation, sowing alerts) stays rule-based, so two farmers get the same answer.</p>
+                        <p class="text-gray-700 text-sm mb-4"><span class="font-semibold">Training:</span> Farmers onboard through a five-step plan wizard instead of training; an admin insights page tracks usage and errors so drop-offs get fixed.</p>
+                        <div class="text-sm">
+                            <p class="font-semibold text-gray-800">Tools:</p>
+                            <span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Adoption tracking</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Gemini</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Django</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Flutter</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">PostGIS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card bg-gray-50 rounded-lg shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-blue-600 mb-2">Agentic Development Workflow with Claude</h4>
+                        <p class="text-sm text-gray-500 mb-4">2026: Geotechsys Africa &amp; IFAD · Reusable practice</p>
+                        <p class="text-gray-700 mb-3">How the work above was built: Claude Code run as a repeatable workflow rather than one-off prompts.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">AI does:</span> Plans, builds and drafts within repository rules files (AGENTS.md / CLAUDE.md), Skills, MCP servers and 35+ persistent memory notes.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">People keep:</span> Every change is verified in tests or a real browser and reviewed by me before it ships. Secrets and personal data never enter prompts.</p>
+                        <p class="text-gray-700 text-sm mb-4"><span class="font-semibold">Training:</span> The same rules → context → check habits carry over to Claude Projects for non-coding teams.</p>
+                        <div class="text-sm">
+                            <p class="font-semibold text-gray-800">Tools:</p>
+                            <span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Responsible AI</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Claude Code</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Claude Projects</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Skills</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">MCP</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">gitleaks</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card bg-gray-50 rounded-lg shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-blue-600 mb-2">AI-Assisted Operations for UN Security Reporting</h4>
+                        <p class="text-sm text-gray-500 mb-4">October 2024 – March 2025: iMMAP / UNDSS, East Jerusalem · Multi-agency</p>
+                        <p class="text-gray-700 mb-3">AI-assisted workflows and agentic assistants for correspondence, information retrieval, reporting and knowledge management, under strict data-privacy rules.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">AI does:</span> Drafts, searches and summarises inside Microsoft 365 and Power Platform.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">People keep:</span> SOPs set what may and may not enter an AI tool; staff stay responsible for what is sent.</p>
+                        <p class="text-gray-700 text-sm mb-4"><span class="font-semibold">Training:</span> Staff on Power Platform and Copilot, safe prompt writing, and API/connector-based automation flows.</p>
+                        <div class="text-sm">
+                            <p class="font-semibold text-gray-800">Tools:</p>
+                            <span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Data privacy</span>
+                            <span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">SOPs</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Power Platform</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Copilot</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">SharePoint</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Dataverse</span>
+                            <span class="inline-block bg-green-100 text-green-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Prompt &amp; automation training</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card bg-gray-50 rounded-lg shadow-md overflow-hidden">
+                    <img src="resources/images/DRP-home.png" loading="lazy" onclick="openLightbox(this)" class="project-image" alt="Malawi Disaster Response Portal landing page">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-blue-600 mb-2">Disaster Response Portal with Custom GPT Assistants</h4>
+                        <p class="text-sm text-gray-500 mb-4">November 2023 – March 2024: iMMAP / UNICEF Malawi &amp; MUST</p>
+                        <p class="text-gray-700 mb-3">Malawi’s emergency Disaster Response Portal for DoDMA, built with Malawi University of Science and Technology and UNICEF Malawi.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">AI does:</span> Custom GPT assistants via the OpenAI API speed up rapid-response reporting and drone-imagery triage.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">People keep:</span> Responders own the reports; the assistants draft and triage.</p>
+                        <p class="text-gray-700 text-sm mb-4"><span class="font-semibold">Training:</span> University staff and responders on the portal, prompt writing for the assistants and OpenAI API use, backed by manuals; the university team now runs it without outside support.</p>
+                        <div class="text-sm">
+                            <p class="font-semibold text-gray-800">Tools:</p>
+                            <span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Emergency response</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">OpenAI API</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Custom GPTs</span>
+                            <span class="inline-block bg-green-100 text-green-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Workshops &amp; manuals</span>
+                        </div>
+                        <div class="text-sm">
+                            <p class="font-semibold text-gray-800">Link:</p> <a href="https://drp.must.ac.mw/" class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">https://drp.must.ac.mw/</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card bg-gray-50 rounded-lg shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-blue-600 mb-2">Automated Early Warning Pipelines &amp; Platform Training</h4>
+                        <p class="text-sm text-gray-500 mb-4">September 2019 – December 2024: FAO SWALIM, Somalia · Multi-agency</p>
+                        <p class="text-gray-700 mb-3">Automated satellite ETL and machine-learning classification pipelines (drought/NDVI anomalies, rainfall, flood risk) feeding the Digniin SMS early warning network and 10+ decision-support apps.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">AI does:</span> Classifies and flags anomalies on a schedule.</p>
+                        <p class="text-gray-700 text-sm mb-2"><span class="font-semibold">People keep:</span> Advisories are issued by FAO analysts, not by the models.</p>
+                        <p class="text-gray-700 text-sm mb-4"><span class="font-semibold">Training:</span> FAO teams, ministries and clusters in Somalia, Puntland and Somaliland on the platforms, AI prompt use and API access for automated data retrieval; local focal points kept the apps in use.</p>
+                        <div class="text-sm">
+                            <p class="font-semibold text-gray-800">Tools:</p>
+                            <span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Early warning</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Python</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Machine learning</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">REST APIs</span>
+                            <span class="inline-block bg-green-100 text-green-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Focal-point network</span>
+                        </div>
+                        <div class="text-sm">
+                            <p class="font-semibold text-gray-800">Links:</p> <a href="https://cdi.faoswalim.org" class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">cdi.faoswalim.org</a> <a href="https://climseries.faoswalim.org/" class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">climseries.faoswalim.org</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="work-portfolio" class="section-content p-8">
             <h3 class="text-3xl font-bold text-gray-900 mb-6 border-b-2 border-blue-600 pb-2">Professional Experience</h3>
             
