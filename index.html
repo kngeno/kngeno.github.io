@@ -328,6 +328,30 @@
                 width: 100%;
             }
         }
+        /* SIOC feature card with screenshot gallery */
+        .sioc-top { display: grid; grid-template-columns: 1fr; }
+        @media (min-width: 1024px) { .sioc-top { grid-template-columns: 1.15fr 1fr; align-items: start; } }
+        .sioc-hero { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; cursor: zoom-in; }
+        @media (min-width: 1024px) { .sioc-hero { margin: 24px 0 0 24px; width: calc(100% - 24px); border-radius: 10px; box-shadow: 0 4px 18px rgb(0 0 0 / 12%); } }
+        .sioc-list { list-style: none; padding: 0; }
+        .sioc-list li { padding-left: 1rem; position: relative; margin-bottom: .35rem; }
+        .sioc-list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: #2563eb; }
+        .sioc-gal-title { padding: 0 24px; margin: 4px 0 10px; font-weight: 700; color: #1f2937; }
+        .sioc-gal-title span { font-weight: 400; font-size: .85rem; color: #6b7280; }
+        .sioc-gallery { display: grid; gap: 16px; padding: 0 24px 24px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+        .sioc-shot { margin: 0; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgb(0 0 0 / 10%); transition: transform .2s, box-shadow .2s; }
+        .sioc-shot:hover, .sioc-shot:focus-within { transform: translateY(-3px); box-shadow: 0 8px 20px rgb(0 0 0 / 14%); }
+        .sioc-shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; cursor: zoom-in; display: block; }
+        .sioc-shot img[src*="sioc-phone"] { object-position: top center; }
+        .sioc-shot figcaption { padding: 10px 12px 12px; font-size: .8rem; line-height: 1.35; color: #4b5563; }
+        .sioc-shot figcaption strong { display: block; color: #1f2937; font-size: .88rem; margin-bottom: 2px; }
+        .dark .sioc-shot { background: #1f2937; }
+        .dark .sioc-shot figcaption { color: #9ca3af; }
+        .dark .sioc-shot figcaption strong, .dark .sioc-gal-title { color: #e5e7eb; }
+        .lb-nav { position: fixed; top: 50%; transform: translateY(-50%); background: rgb(0 0 0 / 55%); color: #fff; border: 0; width: 46px; height: 46px; border-radius: 50%; font-size: 26px; line-height: 1; cursor: pointer; display: none; z-index: 1001; }
+        .lb-nav:hover { background: rgb(0 0 0 / 75%); }
+        .lb-prev { left: 18px; } .lb-next { right: 18px; }
+        .lightbox-modal.has-gallery .lb-nav { display: block; }
     </style>
 </head>
 <body class="p-4 sm:p-8 md:p-12 theme-blue">
@@ -353,7 +377,7 @@
     
     <header class="text-center mb-12 header-content py-8 rounded-lg">
         <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-2">NG'ENO KEVIN KIPYEGON</h1>
-        <h2 class="text-xl sm:text-2xl font-semibold text-blue-600">Product Manager &amp; AI Lead | Data, AI/ML &amp; Geospatial Systems | Analytics for Impact | Digital Transformation | AgTech Innovation</h2>
+        <h2 class="text-xl sm:text-2xl font-semibold text-blue-600">Data, AI/ML &amp; Geospatial Systems | Full-Stack Engineer | Product Manager | Analytics for Impact | Innovation &amp; Transformation</h2>
         <p class="text-base sm:text-lg italic text-gray-700 mt-2">Turning complex data and AI into simple tools people actually enjoy and use.</p>
         <div class="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 mt-4 text-sm sm:text-base">
             <div class="flex items-center space-x-1 text-gray-700">
@@ -533,6 +557,67 @@
             <h3 class="text-3xl font-bold text-gray-900 mb-6 border-b-2 border-blue-600 pb-2">Professional Experience</h3>
             
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card bg-gray-50 rounded-lg shadow-md overflow-hidden md:col-span-2 lg:col-span-3 sioc-card">
+                    <div class="sioc-top">
+                        <img src="resources/images/sioc-dash.jpg" onclick="openLightbox(this)" data-gallery="sioc" class="sioc-hero" alt="Office console: Live security picture, verification queue, movements and data-quality score for the office.">
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-blue-600 mb-2">Security Information Operations Centre (SIOC) Platform</h4>
+                            <p class="text-sm text-gray-500 mb-4">Oct 2024 – Mar 2025: iMMAP &amp; UNDSS, East Jerusalem · platform extended 2026</p>
+                            <p class="text-gray-700 mb-3">
+                                A multi-office security information platform for UNDSS in Israel and the occupied Palestinian territory, used by the Principal Security Adviser, Chief, SIOC managers, analysts, security officers and UN agency focal points. It brings incident reporting, analysis, movement clearance and convoy tracking into one place.
+                            </p>
+                            <ul class="sioc-list text-gray-700 text-sm mb-4">
+                                <li><strong>Incident reporting:</strong> single, batch, or CSV / XLSX / GeoJSON import with map pin-pointing and a verification workflow.</li>
+                                <li><strong>Analysis:</strong> trends, forecasts, hotspot detection, choropleth time-series maps and automated spike alerts.</li>
+                                <li><strong>Movements:</strong> mission route planning with KML/KMZ/GeoJSON conversion and live phone-GPS convoy tracking.</li>
+                                <li><strong>Reporting:</strong> role-based dashboards, scheduled briefs to UN and INGO distribution lists, a news monitor and an AI assistant.</li>
+                            </ul>
+                            <div class="text-sm">
+                                <p class="font-semibold text-gray-800">Skills:</p>
+                                <span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Security risk management</span><span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Humanitarian access</span><span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Movement coordination</span><span class="inline-block bg-orange-100 text-orange-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Multi-agency reporting</span><span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Django / GeoDjango</span><span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">PostgreSQL-PostGIS</span><span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Leaflet.js</span><span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">ApexCharts</span><span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Role-based access</span><span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Progressive web app</span><span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">KML / KMZ / GeoJSON</span><span class="inline-block bg-blue-100 text-blue-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Gemini / Claude API</span><span class="inline-block bg-red-100 text-red-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">geoBoundaries</span><span class="inline-block bg-red-100 text-red-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">GDELT &amp; RSS news</span><span class="inline-block bg-green-100 text-green-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Scheduled reporting</span><span class="inline-block bg-green-100 text-green-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">Real-time alerts</span><span class="inline-block bg-green-100 text-green-800 rounded-full px-3 py-1 text-xs font-semibold mr-2 mb-2">AI assistant</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="sioc-gal-title">Screens <span>· click any picture to enlarge, then use ← → to browse</span></p>
+                    <div class="sioc-gallery">
+                        <figure class="sioc-shot" tabindex="0">
+                            <img src="resources/images/sioc-map.jpg" loading="lazy" onclick="openLightbox(this)" data-gallery="sioc" alt="Incident map: Choropleth time series by governorate and district, with play-back and drill-down by incident type.">
+                            <figcaption><strong>Incident map</strong><span>Choropleth time series by governorate and district, with play-back and drill-down by incident type.</span></figcaption>
+                        </figure>
+                        <figure class="sioc-shot" tabindex="0">
+                            <img src="resources/images/sioc-trends.jpg" loading="lazy" onclick="openLightbox(this)" data-gallery="sioc" alt="Trends & time series: Moving average, forecast band and period-on-period change for every measure and area.">
+                            <figcaption><strong>Trends &amp; time series</strong><span>Moving average, forecast band and period-on-period change for every measure and area.</span></figcaption>
+                        </figure>
+                        <figure class="sioc-shot" tabindex="0">
+                            <img src="resources/images/sioc-mission.jpg" loading="lazy" onclick="openLightbox(this)" data-gallery="sioc" alt="Mission route planning: Movement clearance workflow (Planning → OCHA → CLA → Approved), with the route on a map and sharing by email, DOCX or PPTX.">
+                            <figcaption><strong>Mission route planning</strong><span>Movement clearance workflow (Planning → OCHA → CLA → Approved), with the route on a map and sharing by email, DOCX or PPTX.</span></figcaption>
+                        </figure>
+                        <figure class="sioc-shot" tabindex="0">
+                            <img src="resources/images/sioc-convoy.jpg" loading="lazy" onclick="openLightbox(this)" data-gallery="sioc" alt="Live convoy tracking: Phone-GPS convoy positions; offline/online alerts mark where the signal was lost for follow-up.">
+                            <figcaption><strong>Live convoy tracking</strong><span>Phone-GPS convoy positions; offline/online alerts mark where the signal was lost for follow-up.</span></figcaption>
+                        </figure>
+                        <figure class="sioc-shot" tabindex="0">
+                            <img src="resources/images/sioc-phone.jpg" loading="lazy" onclick="openLightbox(this)" data-gallery="sioc" alt="Convoy commander on a phone: One-tap alerts (Under Attack, Barricade, Checkpoint, Offline Zone) and broadcast messages from the SIOC.">
+                            <figcaption><strong>Convoy commander on a phone</strong><span>One-tap alerts (Under Attack, Barricade, Checkpoint, Offline Zone) and broadcast messages from the SIOC.</span></figcaption>
+                        </figure>
+                        <figure class="sioc-shot" tabindex="0">
+                            <img src="resources/images/sioc-presence.jpg" loading="lazy" onclick="openLightbox(this)" data-gallery="sioc" alt="UN presence & premises: Agency premises and staff with incident exposure around each site.">
+                            <figcaption><strong>UN presence &amp; premises</strong><span>Agency premises and staff with incident exposure around each site.</span></figcaption>
+                        </figure>
+                        <figure class="sioc-shot" tabindex="0">
+                            <img src="resources/images/sioc-news.jpg" loading="lazy" onclick="openLightbox(this)" data-gallery="sioc" alt="Israel / Palestine news monitor: UN, Israeli, Arab and international sources classified by security theme, place and casualties.">
+                            <figcaption><strong>Israel / Palestine news monitor</strong><span>UN, Israeli, Arab and international sources classified by security theme, place and casualties.</span></figcaption>
+                        </figure>
+                        <figure class="sioc-shot" tabindex="0">
+                            <img src="resources/images/sioc-assistant.jpg" loading="lazy" onclick="openLightbox(this)" data-gallery="sioc" alt="AI assistant: Role-aware assistant that answers from aggregated statistics only, never incident narratives or names.">
+                            <figcaption><strong>AI assistant</strong><span>Role-aware assistant that answers from aggregated statistics only, never incident narratives or names.</span></figcaption>
+                        </figure>
+                        <figure class="sioc-shot" tabindex="0">
+                            <img src="resources/images/sioc-sched.jpg" loading="lazy" onclick="openLightbox(this)" data-gallery="sioc" alt="Scheduled reports: Daily-to-yearly briefs for the PSA, Chief, UN agencies and INGOs, as DOCX, XLSX or PPTX.">
+                            <figcaption><strong>Scheduled reports</strong><span>Daily-to-yearly briefs for the PSA, Chief, UN agencies and INGOs, as DOCX, XLSX or PPTX.</span></figcaption>
+                        </figure>
+                    </div>
+                </div>
                 <div class="project-card bg-gray-50 rounded-lg shadow-md overflow-hidden">
                     <img src="resources/images/index_html_40ededd99204b59d.png" loading="lazy" onclick="openLightbox(this)" class="project-image" alt="Uganda Drought Monitoring Tool">
                     <div class="p-6">
@@ -1228,7 +1313,9 @@
     <!-- Lightbox Modal HTML Structure -->
     <div id="lightbox-modal" class="lightbox-modal" onclick="closeLightbox()">
         <span class="close-btn">&times;</span>
+        <button type="button" class="lb-nav lb-prev" aria-label="Previous picture" onclick="event.stopPropagation(); stepLightbox(-1)">&#8249;</button>
         <img class="lightbox-content" id="lightbox-image">
+        <button type="button" class="lb-nav lb-next" aria-label="Next picture" onclick="event.stopPropagation(); stepLightbox(1)">&#8250;</button>
         <div id="lightbox-caption"></div>
     </div>
 
@@ -1331,7 +1418,25 @@
             modalImage.src = imgElement.src;
             modalCaption.textContent = imgElement.alt;
             modal.style.display = "block";
+            // Pictures that share a data-gallery can be browsed with the arrows or the arrow keys
+            const g = imgElement.dataset && imgElement.dataset.gallery;
+            lbGallery = g ? Array.from(document.querySelectorAll('img[data-gallery="' + g + '"]')) : [];
+            lbIndex = lbGallery.indexOf(imgElement);
+            modal.classList.toggle('has-gallery', lbGallery.length > 1);
         }
+        let lbGallery = [], lbIndex = -1;
+        window.stepLightbox = function(step) {
+            if (lbGallery.length < 2) return;
+            lbIndex = (lbIndex + step + lbGallery.length) % lbGallery.length;
+            document.getElementById('lightbox-image').src = lbGallery[lbIndex].src;
+            document.getElementById('lightbox-caption').textContent = lbGallery[lbIndex].alt;
+        }
+        document.addEventListener('keydown', e => {
+            if (document.getElementById('lightbox-modal').style.display !== 'block') return;
+            if (e.key === 'Escape') closeLightbox();
+            else if (e.key === 'ArrowLeft') stepLightbox(-1);
+            else if (e.key === 'ArrowRight') stepLightbox(1);
+        });
 
         window.closeLightbox = function() {
             document.getElementById('lightbox-modal').style.display = "none";
