@@ -222,6 +222,8 @@ html[data-mode="dark"] .icon-moon, html[data-mode="light"] .icon-sun { display: 
     background: linear-gradient(135deg, var(--accent-soft), transparent), var(--media-bg);
     font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; color: var(--accent);
 }
+.ph-lock { display: grid; justify-items: center; gap: 0.4rem; }
+.ph-lock small { font-family: var(--font-meta); font-size: 0.72rem; font-weight: 500; color: var(--muted); }
 .shots-badge {
     position: absolute; right: 0.65rem; bottom: 0.65rem;
     display: inline-flex; align-items: center; gap: 0.35rem;
