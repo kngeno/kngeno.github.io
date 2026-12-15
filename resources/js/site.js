@@ -58,16 +58,24 @@
             if (main.getBoundingClientRect().top < 0) main.scrollIntoView({ behavior: 'smooth' });
         }
     }
+    // Scroll so the section's heading sits just below the sticky tab bar
+    function scrollToSection(id) {
+        var el = document.getElementById(ALIASES[id] || id);
+        if (!el) return;
+        var bar = $('.tabs'), off = 16;
+        if (bar && getComputedStyle(bar).position === 'sticky') off += bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 0);
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: reduce ? 'auto' : 'smooth' });
+    }
     function goTo(id) {
         history.pushState(null, '', '#' + id);
         show(id, false);
-        $('#content').scrollIntoView({ behavior: 'smooth' });
+        scrollToSection(id);
     }
     tabs.forEach(function (t) {
         t.addEventListener('click', function (e) {
             e.preventDefault();
-            history.pushState(null, '', '#' + t.dataset.tab);
-            show(t.dataset.tab, true);
+            goTo(t.dataset.tab);
         });
     });
     window.addEventListener('popstate', function () { show(location.hash.slice(1), false); });
@@ -128,8 +136,20 @@
         list.appendChild(li);
     });
 
+    // ---- Earth Engine: SDG coverage counted from each app's data-sdgs
+    (function () {
+        var box = $('#sdg-cover');
+        if (!box) return;
+        var NAMES = { 1: 'No Poverty', 2: 'Zero Hunger', 3: 'Good Health', 6: 'Clean Water', 8: 'Decent Work', 9: 'Innovation', 10: 'Reduced Inequalities', 11: 'Sustainable Cities', 12: 'Responsible Production', 13: 'Climate Action', 15: 'Life on Land', 17: 'Partnerships' };
+        var n = {};
+        $$('.app-card[data-sdgs]').forEach(function (c) { c.dataset.sdgs.split(' ').forEach(function (g) { n[g] = (n[g] || 0) + 1; }); });
+        box.innerHTML = '<ul>' + Object.keys(n).sort(function (a, b) { return n[b] - n[a] || a - b; }).map(function (g) {
+            return '<li><b>SDG ' + g + '</b><span>' + (NAMES[g] || '') + '</span><em>' + n[g] + (n[g] === 1 ? ' app' : ' apps') + '</em></li>';
+        }).join('') + '</ul>';
+    })();
+
     // ---- Shared portfolio facts (read from the cards, so every design stays in sync)
-    var allCards = $$('main .card');
+    var allCards = $$('main .card:not(.app-card)');  // Earth Engine apps have their own section, kept out of project stats
     var projectCards = $$('#work-portfolio .card, #startup .card');
     function tagsOf(card, kind) { return $$('.tag-' + kind, card).map(function (t) { return t.textContent.trim(); }); }
     function norm(s) { return s.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/^postgresql/, ''); }

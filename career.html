@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Quest · Kevin Kipyegon Ng'eno</title>
+<meta name="description" content="Kevin Kipyegon Ng'eno's career from 2010 to today as a playable quest: every role, the skills it unlocked and the work behind it.">
+<link rel="icon" href="resources/icons/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+    --ink: #1b1f2a; --ink-2: #4a5263; --muted: #6b7385;
+    --paper: #fffaf0; --card: #ffffff; --line: #e8e1cf;
+    --sky-1: #bfe3ff; --sky-2: #fff3d6;
+    --accent: #2f6fde; --accent-2: #f2a516; --good: #1f9d6b; --pink: #e2557a;
+    --radius: 18px; --shadow: 0 10px 30px rgba(27, 31, 42, 0.08);
+    --head: 'Space Grotesk', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body); color: var(--ink); background: var(--paper); line-height: 1.55; overflow-x: hidden; }
+a { color: inherit; }
+ul { list-style: none; }
+
+/* ---------- HUD ---------- */
+.hud {
+    position: fixed; inset: 0.75rem 0.75rem auto; z-index: 20;
+    display: flex; align-items: center; gap: 1rem; padding: 0.55rem 0.8rem 0.55rem 1rem;
+    background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow);
+    font-family: var(--mono); font-size: 0.78rem;
+}
+.hud a.back { text-decoration: none; color: var(--muted); white-space: nowrap; }
+.hud a.back:hover { color: var(--accent); }
+.hud .lvl { font-weight: 600; white-space: nowrap; }
+.hud .lvl b { color: var(--accent); }
+.xp { flex: 1; height: 0.7rem; border-radius: 999px; background: #eef0f5; overflow: hidden; position: relative; min-width: 60px; }
+.xp i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--good)); transition: width 0.25s ease-out; }
+.hud .inv { white-space: nowrap; color: var(--ink-2); }
+.hud .inv b { color: var(--accent-2); }
+.hud .dl-mini { text-decoration: none; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; white-space: nowrap; }
+.hud .dl-mini:hover { background: var(--accent); }
+@media (max-width: 640px) { .hud .inv, .hud a.back span { display: none; } .hud { gap: 0.6rem; } }
+
+/* ---------- Hero ---------- */
+.hero {
+    min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 6rem 1.25rem 4rem;
+    background: radial-gradient(circle at 80% 15%, #ffe9a8 0 6rem, transparent 6.1rem), linear-gradient(180deg, var(--sky-1), var(--sky-2) 70%, var(--paper));
+    position: relative; overflow: hidden;
+}
+.cloud { position: absolute; width: 9rem; height: 2.6rem; background: #fff; border-radius: 999px; opacity: 0.9; animation: drift linear infinite; }
+.cloud::before, .cloud::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
+.cloud::before { width: 3.4rem; height: 3.4rem; left: 1.4rem; top: -1.6rem; }
+.cloud::after { width: 4.4rem; height: 4.4rem; left: 3.8rem; top: -2.3rem; }
+.c1 { top: 18%; left: -12rem; animation-duration: 60s; }
+.c2 { top: 34%; left: -12rem; animation-duration: 85s; animation-delay: -40s; transform: scale(0.7); }
+.c3 { top: 10%; left: -12rem; animation-duration: 110s; animation-delay: -70s; transform: scale(0.5); }
+@keyframes drift { to { translate: calc(100vw + 24rem) 0; } }
+.hero-inner { position: relative; max-width: 46rem; }
+.eyebrow { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.hero h1 { font-family: var(--head); font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1.02; letter-spacing: -0.03em; margin: 0.6rem 0 1rem; }
+.hero h1 span { display: inline-block; animation: bob 2.6s ease-in-out infinite; }
+.hero h1 span:nth-child(2) { animation-delay: 0.15s; color: var(--accent); }
+.hero h1 span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+.hero p.lead { font-size: 1.1rem; color: var(--ink-2); max-width: 38rem; margin: 0 auto; }
+.press { margin-top: 2rem; display: inline-flex; flex-direction: column; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+.press .start { font-family: var(--head); font-size: 1.05rem; font-weight: 700; color: var(--ink); text-decoration: none; padding: 0.85rem 1.6rem; border-radius: 14px; background: #fff; border: 2px solid var(--ink); box-shadow: 0 5px 0 var(--ink); transition: transform 0.1s, box-shadow 0.1s; }
+.press .start:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--ink); }
+.blink { animation: blink 1.1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+
+/* ---------- Character ---------- */
+.walker .leg-a { transform-origin: 50px 92px; animation: step 0.5s ease-in-out infinite alternate; }
+.walker .leg-b { transform-origin: 50px 92px; animation: step 0.5s ease-in-out infinite alternate-reverse; }
+.walker .arm { transform-origin: 50px 64px; animation: swing 0.5s ease-in-out infinite alternate; }
+@keyframes step { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes swing { from { transform: rotate(10deg); } to { transform: rotate(-10deg); } }
+body.idle .walker .leg-a, body.idle .walker .leg-b, body.idle .walker .arm { animation-play-state: paused; }
+
+/* ---------- Road + levels ---------- */
+.quest { position: relative; max-width: 1080px; margin: 0 auto; padding: 4rem 1.25rem 2rem 5.5rem; }
+.road { position: absolute; top: 0; bottom: 0; left: 2.2rem; width: 0.9rem; border-radius: 999px; background: repeating-linear-gradient(180deg, #d8cfb8 0 14px, #e9e2cf 14px 28px); }
+.road-fill { position: absolute; left: 2.2rem; top: 0; width: 0.9rem; height: 0; border-radius: 999px; background: linear-gradient(180deg, var(--accent), var(--good)); }
+.runner { position: absolute; left: 0.75rem; top: 0; width: 3.8rem; z-index: 3; transition: top 0.12s linear; pointer-events: none; }
+.runner .speech { position: absolute; left: 3.9rem; top: 0.2rem; width: max-content; max-width: 13rem; padding: 0.35rem 0.6rem; border-radius: 10px; background: var(--ink); color: #fff; font-family: var(--mono); font-size: 0.7rem; line-height: 1.35; opacity: 0; transform: translateY(4px); transition: opacity 0.25s, transform 0.25s; }
+.runner .speech.on { opacity: 1; transform: none; }
+
+.level { position: relative; margin: 0 0 3.5rem; opacity: 0; transform: translateY(40px) scale(0.98); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,1.4,.4,1); }
+.level.seen { opacity: 1; transform: none; }
+.level::before { content: ''; position: absolute; left: -3.62rem; top: 1.6rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #fff; border: 3px solid var(--line); transition: background 0.3s, border-color 0.3s, transform 0.3s; }
+.level.seen::before { background: var(--accent-2); border-color: var(--ink); transform: scale(1.15); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem 1.6rem 1.4rem; }
+.lv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; font-family: var(--mono); font-size: 0.74rem; }
+.lv-badge { padding: 0.18rem 0.55rem; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 600; }
+.lv-when { color: var(--accent); font-weight: 600; }
+.lv-where { color: var(--muted); }
+.lv-mode { padding: 0.12rem 0.5rem; border-radius: 999px; background: #fff4d9; color: #8a5a00; border: 1px solid #f3d999; }
+.level h2 { font-family: var(--head); font-size: clamp(1.3rem, 3vw, 1.7rem); letter-spacing: -0.02em; line-height: 1.2; margin: 0.55rem 0 0.15rem; }
+.level .org { font-weight: 600; color: var(--ink-2); }
+.level .quote { margin: 0.8rem 0 0; padding: 0.55rem 0.8rem; border-left: 4px solid var(--accent-2); background: #fffaf0; border-radius: 0 10px 10px 0; font-size: 0.92rem; color: var(--ink-2); font-style: italic; }
+.cols { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.4rem; margin-top: 1.1rem; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+.cols h3 { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+.quests li { position: relative; padding-left: 1.5rem; margin-bottom: 0.45rem; font-size: 0.93rem; color: var(--ink-2); }
+.quests li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 1.1rem; height: 1.1rem; border-radius: 4px; background: #e6f6ef; color: var(--good); font-size: 0.75rem; font-weight: 700; display: grid; place-items: center; }
+.skills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.skill { font-family: var(--mono); font-size: 0.74rem; padding: 0.25rem 0.55rem; border-radius: 8px; background: #eef4ff; color: #1d4fa8; border: 1px solid #d3e2ff; opacity: 0; transform: scale(0.4) rotate(-8deg); }
+.level.seen .skill { animation: pop 0.45s cubic-bezier(.2,1.6,.4,1) forwards; animation-delay: calc(0.35s + var(--i) * 0.07s); }
+@keyframes pop { to { opacity: 1; transform: none; } }
+.effort { margin-top: 1.1rem; display: grid; gap: 0.45rem; }
+.meter { display: grid; grid-template-columns: 9.5rem 1fr auto; align-items: center; gap: 0.7rem; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-2); }
+.meter .bar { height: 0.55rem; border-radius: 999px; background: #f1ede2; overflow: hidden; }
+.meter .bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--c, var(--accent)); transition: width 1.2s cubic-bezier(.2,.9,.2,1) 0.4s; }
+.level.seen .meter .bar i { width: var(--v); }
+.meter em { font-style: normal; color: var(--muted); }
+@media (max-width: 520px) { .meter { grid-template-columns: 1fr; gap: 0.2rem; } }
+.loot { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.loot span { font-size: 0.82rem; padding: 0.35rem 0.7rem; border-radius: 10px; background: #fff7e6; border: 1px dashed #e8c070; color: #6b4a00; }
+.loot b { font-family: var(--head); }
+
+.side { margin: -1.5rem 0 3.5rem 1.5rem; }
+.side::before { left: -5.12rem; }
+.side .card { background: #f7fbff; border-style: dashed; }
+.side .lv-badge { background: var(--pink); }
+
+/* ---------- Toast ---------- */
+.toasts { position: fixed; right: 1rem; bottom: 1rem; z-index: 30; display: grid; gap: 0.5rem; justify-items: end; pointer-events: none; }
+.toast { font-family: var(--mono); font-size: 0.78rem; padding: 0.6rem 0.85rem; border-radius: 12px; background: var(--ink); color: #fff; box-shadow: var(--shadow); animation: toast 2.6s ease forwards; }
+.toast b { color: var(--accent-2); }
+@keyframes toast { 0% { opacity: 0; transform: translateY(12px) scale(0.9); } 10%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
+
+/* ---------- Stats + boss ---------- */
+.stats-wrap { max-width: 1080px; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+.stats-wrap h2, .boss h2 { font-family: var(--head); font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: -0.02em; text-align: center; }
+.stats-wrap > p { text-align: center; color: var(--muted); margin: 0.3rem 0 1.6rem; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 860px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stat .n { overflow-wrap: anywhere; }
+.stat { text-align: center; padding: 1.3rem 1rem; }
+.stat .n { font-family: var(--head); font-size: 2.3rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.stat .l { font-size: 0.88rem; color: var(--ink-2); margin-top: 0.2rem; }
+.stat .s { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); margin-top: 0.35rem; }
+.stat.joke .n { color: var(--pink); }
+.stat.joke .s::before { content: 'joke stat · '; color: var(--pink); }
+
+.boss { text-align: center; padding: 3rem 1.25rem 5rem; background: linear-gradient(180deg, var(--paper), #fff1c9); }
+.boss p { max-width: 36rem; margin: 0.6rem auto 1.6rem; color: var(--ink-2); }
+.dl {
+    position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: var(--head); font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none;
+    padding: 1rem 1.8rem; border-radius: 16px; background: var(--accent); border: 2px solid var(--ink); box-shadow: 0 6px 0 var(--ink);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+.dl:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--ink); }
+.dl .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--good); z-index: 0; }
+.dl span, .dl svg { position: relative; z-index: 1; }
+.dl.loading .fill { animation: load 1.4s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes load { to { width: 100%; } }
+.dl-status { display: block; min-height: 1.4rem; margin-top: 0.9rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.alt-links { margin-top: 0.8rem; font-size: 0.9rem; color: var(--muted); }
+.alt-links a { color: var(--accent); }
+.confetti { position: fixed; top: -1rem; width: 0.55rem; height: 0.9rem; z-index: 40; pointer-events: none; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+footer { text-align: center; padding: 2rem 1rem 3rem; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+
+@media (min-width: 980px) { .quest { padding-left: 17rem; } .level::before { left: -15.12rem; } .side { margin-left: 1.5rem; } .side::before { left: -16.62rem; } .runner .speech { max-width: 11.5rem; } }
+@media (max-width: 979px) { .runner .speech { display: none; } }
+
+/* ---------- Character stages ---------- */
+.char { width: 100%; height: auto; display: block; overflow: visible; }
+[data-stage] .st { display: none; }
+[data-stage="0"] .st0, [data-stage="1"] .st1, [data-stage="2"] .st2, [data-stage="3"] .st3,
+[data-stage="4"] .st4, [data-stage="5"] .st5, [data-stage="6"] .st6, [data-stage="7"] .st7 { display: inline; }
+[data-stage] { --skin: #8d5a3b; --shoe: #1b1f2a; }
+[data-stage="7"] .backarm { display: none; }
+.stroking { animation: strokebeard 1.2s ease-in-out infinite; }
+@keyframes strokebeard { 0%, 100% { transform: translate(0, -1px); } 50% { transform: translate(0.6px, 3.2px); } }
+[data-stage="0"] { --shirt: #9aa3b2; --sleeve: #8a93a3; --pants: #4b5563; }
+[data-stage="1"] { --shirt: #2f9e6b; --sleeve: #2a8c5f; --pants: #34507a; }
+[data-stage="2"] { --shirt: #3b3f4c; --sleeve: #343844; --pants: #2a2f3a; }
+[data-stage="3"] { --shirt: #ece4cb; --sleeve: #e2d8bb; --pants: #8a7a55; --shoe: #5a4632; }
+[data-stage="4"] { --shirt: #f5c518; --sleeve: #e8b80f; --pants: #2f3b52; --shoe: #2a7d4f; }
+[data-stage="5"] { --shirt: #dbe4f0; --sleeve: #cbd6e6; --pants: #1f2a44; }
+[data-stage="6"] { --shirt: #f4f6fa; --sleeve: #243b6b; --pants: #243b6b; --shoe: #3a2418; }
+[data-stage="7"] { --shirt: #fbfbf7; --sleeve: #f1f1ea; --pants: #f1f1ea; --shoe: #1b1f2a; }
+.qmark { animation: bob 1.4s ease-in-out infinite; }
+.sweat { animation: drip 1.8s ease-in infinite; }
+@keyframes drip { 0% { transform: translateY(0); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+.steam { animation: steam 1.6s ease-in-out infinite; }
+@keyframes steam { 0% { transform: translateY(2px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-5px); opacity: 0; } }
+.rain { animation: rain 0.7s linear infinite; }
+@keyframes rain { from { transform: translate(0, -6px); opacity: 0.2; } 50% { opacity: 1; } to { transform: translate(-2px, 6px); opacity: 0.2; } }
+.fish { animation: wiggle 0.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes wiggle { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+.aura { animation: aura 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes aura { 50% { transform: scale(1.08); opacity: 0.7; } }
+.sparkle { animation: twinkle 1.5s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: 0.2; } }
+.afro { animation: boing 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes boing { 50% { transform: scale(1.04, 0.97); } }
+.blinky { animation: blink 0.9s steps(2, start) infinite; }
+.evolve { animation: evolve 0.75s ease; }
+@keyframes evolve { 0% { transform: scale(1); filter: none; } 35% { transform: scale(1.35) rotate(-8deg); filter: brightness(3) drop-shadow(0 0 10px #f2a516); } 60% { transform: scale(0.9) rotate(6deg); } 100% { transform: none; filter: none; } }
+.hud .rank { white-space: nowrap; color: var(--ink-2); max-width: 15rem; overflow: hidden; text-overflow: ellipsis; }
+.hud .rank b { color: var(--pink); }
+@media (max-width: 900px) { .hud .rank { display: none; } }
+
+/* ---------- Evolution chart ---------- */
+.evo-wrap { max-width: 1180px; margin: 0 auto; padding: 3rem 1.25rem 2rem; }
+.evo-wrap h2 { font-family: var(--head); font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: -0.02em; text-align: center; }
+.evo-wrap > p { text-align: center; color: var(--muted); margin: 0.3rem 0 1.8rem; }
+.evo { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.6rem; align-items: start; }
+@media (max-width: 980px) { .evo { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 1.5rem; } }
+@media (max-width: 520px) { .evo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.evo li { position: relative; text-align: center; opacity: 0; transform: translateY(24px); }
+.evo.seen li { animation: rise 0.6s cubic-bezier(.2,1.5,.4,1) forwards; animation-delay: calc(var(--i) * 0.12s); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+.evo .fig { width: 78%; margin: 0 auto; transition: transform 0.2s; cursor: pointer; }
+.evo .fig:hover { transform: translateY(-8px) rotate(-3deg); }
+.evo li:not(:last-child)::after { content: '→'; position: absolute; right: -0.65rem; top: 38%; font-family: var(--mono); color: var(--accent-2); font-weight: 700; }
+@media (max-width: 980px) { .evo li::after { display: none; } }
+.evo b { display: block; font-family: var(--head); font-size: 0.92rem; line-height: 1.2; margin-top: 0.4rem; }
+.evo em { display: block; font-style: normal; font-family: var(--mono); font-size: 0.7rem; color: var(--accent); margin-top: 0.15rem; }
+.evo small { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 0.25rem; line-height: 1.35; }
+.boss-sensei { width: 7rem; margin: 0 auto 0.4rem; }
+.boss-sensei.bow { animation: bow 0.9s ease; transform-origin: 50% 85%; }
+@keyframes bow { 40% { transform: rotate(14deg) translateY(4px); } }
+
+/* ---------- Idle personalities (one per stage) ---------- */
+[data-char] > .char { transform-origin: 50% 92%; transform-box: fill-box; }
+[data-char] { cursor: pointer; }
+.runner [data-char] { cursor: default; }
+[data-stage="0"] > .char { animation: confused 3.2s ease-in-out infinite; }
+@keyframes confused { 0%, 100% { rotate: 0deg; } 15% { rotate: -7deg; } 30% { rotate: 6deg; } 45% { rotate: -3deg; } 55% { rotate: 0deg; translate: 0 0; } 70% { translate: 0 -3px; } 78% { translate: 0 0; } }
+[data-stage="1"] > .char { animation: march 0.7s ease-in-out infinite; }
+@keyframes march { 0%, 100% { translate: 0 0; scale: 1.03 0.97; } 50% { translate: 0 -5px; scale: 0.98 1.02; } }
+.pole { animation: polebob 0.7s ease-in-out infinite; }
+@keyframes polebob { 50% { translate: 0 -3px; } }
+[data-stage="2"] > .char { animation: jitter 2.4s linear infinite; }
+@keyframes jitter {
+    0%, 10%, 20%, 30%, 40%, 50%, 60%, 70% { translate: 0 0; } 5%, 25%, 45%, 65% { translate: 1.2px 0; } 15%, 35%, 55% { translate: -1.2px 0.5px; }
+    80% { translate: 0 -12px; rotate: -6deg; } 86% { translate: 0 0; rotate: 4deg; } 90% { rotate: -2deg; } 100% { translate: 0 0; rotate: 0deg; } }
+[data-stage="3"] > .char { animation: lookout 4s ease-in-out infinite; }
+@keyframes lookout { 0%, 100% { rotate: 0deg; } 20%, 35% { rotate: -6deg; } 50%, 65% { rotate: 6deg; } }
+.hat { animation: hattip 4s ease-in-out infinite; transform-box: fill-box; transform-origin: 30% 100%; }
+@keyframes hattip { 0%, 70%, 100% { translate: 0 0; rotate: 0deg; } 76% { translate: -2px -11px; rotate: -18deg; } 84% { translate: -2px -11px; rotate: -18deg; } 90% { translate: 0 0; rotate: 0deg; } }
+[data-stage="4"] > .char { animation: shiver 0.18s linear infinite; }
+@keyframes shiver { 0%, 100% { translate: 0 0; } 50% { translate: 0.8px 0; } }
+.canopy { animation: gust 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes gust { 0%, 58%, 76%, 100% { scale: 1 1; rotate: 0deg; } 62% { scale: 1.1 -0.8; rotate: 8deg; } 70% { scale: 1.05 -0.9; rotate: -6deg; } }
+[data-stage="5"] > .char { animation: breathe 3.4s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { scale: 1 1; } 50% { scale: 1.025 1.035; } 80% { rotate: 0deg; } 85% { rotate: 3deg; } 90% { rotate: 0deg; } }
+[data-stage="6"] > .char { animation: dance 1.6s ease-in-out infinite; }
+@keyframes dance { 0%, 100% { translate: 0 0; rotate: 0deg; } 20% { translate: 0 -7px; rotate: -7deg; } 40% { translate: 0 0; rotate: 0deg; } 60% { translate: 0 -7px; rotate: 7deg; } 80% { translate: 0 0; rotate: 0deg; } }
+[data-stage="7"] > .char { animation: zen 3.6s ease-in-out infinite; }
+@keyframes zen { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.boing { animation: boing 0.65s cubic-bezier(.3,1.7,.5,1); }
+@keyframes boing { 0% { transform: none; } 30% { transform: translateY(-26px) scale(0.92, 1.1); } 60% { transform: translateY(0) scale(1.12, 0.86); } 100% { transform: none; } }
+.quip { position: fixed; z-index: 35; transform: translate(-50%, -100%); padding: 0.45rem 0.7rem; border-radius: 12px; background: #fff; border: 2px solid var(--ink); font-family: var(--mono); font-size: 0.75rem; max-width: 15rem; text-align: center; box-shadow: 0 4px 0 var(--ink); pointer-events: none; animation: quip 2.4s ease forwards; }
+@keyframes quip { 0% { opacity: 0; margin-top: 6px; } 10%, 80% { opacity: 1; margin-top: 0; } 100% { opacity: 0; margin-top: -8px; } }
+
+/* ---------- Hero transformation: rookie → flat Earth → Sensei ---------- */
+.hero-stage { position: relative; width: min(34rem, 100%); height: 11rem; margin: 0 auto 0.75rem; }
+.hero-mover { position: absolute; left: 0; bottom: 0.6rem; width: 6.6rem; z-index: 2; }
+.hero-stage .hero-hero { width: 100%; margin: 0; }
+.flat-earth { position: absolute; right: 0; bottom: 0; width: 11.5rem; z-index: 1; }
+.flat-earth svg { display: block; width: 100%; overflow: visible; }
+.flat-earth.wobble svg { animation: wobble 0.7s ease; transform-origin: 50% 60%; }
+@keyframes wobble { 25% { transform: scale(1.08, 0.9); } 50% { transform: scale(0.95, 1.06); } 75% { transform: scale(1.03, 0.97); } }
+.fe-label { display: block; margin-top: 0.15rem; font-family: var(--mono); font-size: 0.68rem; color: var(--ink-2); }
+.fe-label small { color: var(--muted); }
+.splash { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.flat-earth.wobble .splash { animation: splash 0.9s ease-out; }
+.flat-earth.wobble .splash.s2 { animation-delay: 0.15s; }
+@keyframes splash { 0% { opacity: 1; transform: scale(0.3); } 100% { opacity: 0; transform: scale(4); } }
+.hero-hero.moving > .char { animation: none; }
+.hero-hero.moving .leg-a { transform-origin: 50px 92px; animation: step var(--stride, 0.5s) ease-in-out infinite alternate; }
+.hero-hero.moving .leg-b { transform-origin: 50px 92px; animation: step var(--stride, 0.5s) ease-in-out infinite alternate-reverse; }
+.hero-hero.moving .arm { transform-origin: 50px 64px; animation: swing var(--stride, 0.5s) ease-in-out infinite alternate; }
+.hero-say { position: absolute; bottom: 100%; left: 50%; transform: translate(-30%, -0.2rem); width: max-content; max-width: 14rem; padding: 0.35rem 0.6rem; border-radius: 10px; background: var(--ink); color: #fff; font-family: var(--mono); font-size: 0.72rem; line-height: 1.35; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.hero-say.on { opacity: 1; }
+.replay { position: absolute; left: 0; bottom: -0.4rem; font-family: var(--mono); font-size: 0.75rem; padding: 0.3rem 0.7rem; border-radius: 999px; border: 2px solid var(--ink); background: #fff; box-shadow: 0 3px 0 var(--ink); cursor: pointer; }
+.replay:hover { background: #fff4d9; }
+.burst { position: absolute; width: 0.5rem; height: 0.5rem; border-radius: 2px; z-index: 3; pointer-events: none; }
+@media (max-width: 480px) { .hero-stage { height: 9.5rem; } .hero-mover { width: 5.4rem; } .flat-earth { width: 9rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .level, .skill { opacity: 1 !important; transform: none !important; }
+    .meter .bar i { width: var(--v) !important; }
+}
+</style>
+</head>
+<body class="idle">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="auraG"><stop offset="0" stop-color="#ffe08a" stop-opacity=".9"/><stop offset=".6" stop-color="#ffe08a" stop-opacity=".35"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient></defs></svg>
+
+<nav class="hud" aria-label="Progress">
+    <a class="back" href="./">← <span>Portfolio</span></a>
+    <span class="lvl">LV <b id="hud-lvl">0</b></span>
+    <span class="rank">Rank: <b id="hud-rank">Clueless Rookie</b></span>
+    <div class="xp" role="progressbar" aria-label="Career progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="hud-xp"></i></div>
+    <span class="inv">Skills <b id="hud-skills">0</b></span>
+    <a class="dl-mini" href="#boss">Get CV</a>
+</nav>
+
+<header class="hero">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+    <div class="hero-inner">
+        <div class="hero-stage" id="hero-stage">
+            <div class="flat-earth" id="flat-earth" aria-hidden="true">
+                <svg viewBox="0 0 200 90">
+                    <ellipse class="fe-side" cx="100" cy="56" rx="94" ry="26" fill="#2b6f9e"/>
+                    <ellipse cx="100" cy="48" rx="94" ry="26" fill="#4ea8de"/>
+                    <path d="M40 44q10-10 26-6t14 8q-6 8-22 7t-18-9zM96 32q14-6 30-1t8 10q-10 6-24 3t-14-12zM120 56q12-4 24 0t2 8q-14 4-22-1t-4-7zM70 58q8-3 14 1t-4 6q-10 1-10-7z" fill="#57c785"/>
+                    <ellipse cx="100" cy="48" rx="94" ry="26" fill="none" stroke="#f4fbff" stroke-width="5"/>
+                    <ellipse class="splash" cx="100" cy="48" rx="20" ry="6" fill="none" stroke="#fff" stroke-width="3"/>
+                    <ellipse class="splash s2" cx="100" cy="48" rx="20" ry="6" fill="none" stroke="#bfe3ff" stroke-width="2"/>
+                </svg>
+                <span class="fe-label">Flat Earth™ <small>(a map projection)</small></span>
+            </div>
+            <div class="hero-mover" id="hero-mover">
+                <span class="hero-say" id="hero-say"></span>
+                <div class="hero-hero" id="hero-char" data-char="0" role="img" aria-label="Cartoon of Kevin: a confused rookie who runs, dives into a flat map of the Earth and comes out as a GIS Sensei"></div>
+            </div>
+            <button type="button" class="replay" id="replay" hidden>↻ Again!</button>
+        </div>
+        <p class="eyebrow">Kevin Kipyegon Ng'eno · 2010 → today</p>
+        <h1><span>Career</span> <span>Quest</span> <span>🗺️</span></h1>
+        <p class="lead">From an IT support diploma in Kericho to running early warning and data platforms for the UN, IFAD and Uganda's Office of the Prime Minister. Scroll to play through every level: what each role unlocked, what got done, and how much coffee it took. Watch the hero evolve from clueless rookie to GIS Sensei.</p>
+        <div class="press">
+            <a class="start" href="#lv0">▶ Press start</a>
+            <span class="blink">or just scroll</span>
+        </div>
+    </div>
+</header>
+
+<main class="quest" id="quest">
+    <div class="road" aria-hidden="true"></div>
+    <div class="road-fill" id="road-fill" aria-hidden="true"></div>
+    <div class="runner" id="runner" aria-hidden="true">
+        <div class="walker" id="runner-char" data-char="0"></div>
+        <span class="speech" id="speech"></span>
+    </div>
+
+    <section class="level" id="lv0" data-stage="0" data-lv="0" data-say="Have you tried turning it off and on again?">
+        <div class="card">
+            <p class="lv-top"><span class="lv-badge">LEVEL 0 · TUTORIAL</span><span class="lv-when">2010</span><span class="lv-where">Kericho, Kenya</span></p>
+            <h2>The Tutorial Island</h2>
+            <p class="org">City &amp; Guilds IVQ Level 2 Diploma in IT Systems Support · Certificate in Business Management, Kenya Institute of Management</p>
+            <div class="cols">
+                <div><h3>Quests completed</h3><ul class="quests">
+                    <li>IT systems support: hardware, operating systems and networks, and putting things back together after taking them apart.</li>
+                    <li>Learned the business side: budgets, management, why the client is always (eventually) right.</li>
+                </ul></div>
+                <div><h3>Skills unlocked</h3><ul class="skills"><li class="skill">IT systems support</li><li class="skill">Networking basics</li><li class="skill">Business management</li><li class="skill">Patience</li></ul></div>
+            </div>
+            <p class="quote">Discovered that 80% of IT problems are solved by turning it off and on again. Still true in 2026.</p>
+        </div>
+    </section>
+
+    <section class="level" id="lv1" data-stage="1" data-lv="1" data-say="The Earth is round. Maps are flat. Somebody has to sort that out.">
+        <div class="card">
+            <p class="lv-top"><span class="lv-badge">LEVEL 1</span><span class="lv-when">2011 – 2015</span><span class="lv-where">Nyeri, Kenya</span></p>
+            <h2>Geomatics Academy</h2>
+            <p class="org">B.Sc. Geomatic Engineering &amp; Geospatial Information Systems · Dedan Kimathi University of Technology</p>
+            <div class="cols">
+                <div><h3>Quests completed</h3><ul class="quests">
+                    <li>Surveying, photogrammetry, remote sensing, geodesy and GIS.</li>
+                    <li>Survived five years of coordinate reference systems without losing a single datum. Mostly.</li>
+                </ul></div>
+                <div><h3>Skills unlocked</h3><ul class="skills"><li class="skill">Surveying</li><li class="skill">Remote sensing</li><li class="skill">GIS</li><li class="skill">Cartography</li><li class="skill">Geodesy</li><li class="skill">Spatial Data Infrastructure</li><li class="skill">Statistics</li><li class="skill">Spatial Analysis</li><li class="skill">Programming</li></ul></div>
+            </div>
+            <div class="effort">
+                <p class="meter"><span>Theodolite carrying</span><span class="bar"><i style="--v:90%"></i></span><em>heavy</em></p>
+                <p class="meter"><span>Sunburn</span><span class="bar"><i style="--v:70%;--c:var(--accent-2)"></i></span><em>field season</em></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="level" id="lv2" data-stage="2" data-lv="2" data-say="Yes, the map needs a legend. No, Comic Sans is not a legend.">
+        <div class="card">
+            <p class="lv-top"><span class="lv-badge">LEVEL 2</span><span class="lv-when">Mar 2015 – Jun 2019</span><span class="lv-where">Nairobi, Kenya</span></p>
+            <h2>Lead GIS Developer</h2>
+            <p class="org">Upande Ltd · regional and international development partners</p>
+            <div class="cols">
+                <div><h3>Quests completed</h3><ul class="quests">
+                    <li>Designed and ran PostGIS data warehouses, mobile field-collection schemas and WebGIS portals.</li>
+                    <li>Shipped WaSHMIS (collect, GIS and dashboard), the Mara Rangeland Information System, the Water Sector Trust Fund portal and the Biodiversity Atlas of Kenya.</li>
+                    <li>Coached clients and teams so the tools stayed in use after launch.</li>
+                </ul></div>
+                <div><h3>Skills unlocked</h3><ul class="skills"><li class="skill">PostGIS</li><li class="skill">Django</li><li class="skill">Leaflet</li><li class="skill">GeoServer</li><li class="skill">Mobile data collection</li><li class="skill">Dashboards</li><li class="skill">Stakeholder coaching</li></ul></div>
+            </div>
+            <div class="loot"><span>🏆 <b>Loot:</b> partners incl. World Bank, MARIS, NAMSIP</span></div>
+        </div>
+    </section>
+
+    <section class="level" id="lv3" data-stage="3" data-lv="3" data-say="Two contracts at once? That's called multiclassing.">
+        <div class="card">
+            <p class="lv-top"><span class="lv-badge">LEVEL 3</span><span class="lv-when">Jan – May 2019</span><span class="lv-where">Nairobi, Kenya</span><span class="lv-mode">part-time</span></p>
+            <h2>Python Developer</h2>
+            <p class="org">Global Land Tool Network (GLTN) · UN-Habitat</p>
+            <div class="cols">
+                <div><h3>Quests completed</h3><ul class="quests">
+                    <li>Worked on the Social Tenure Domain Model (STDM 2.0), the open-source QGIS plugin for land rights that formal registries miss.</li>
+                    <li>Automated Sphinx / ReadTheDocs documentation, UML domain diagrams and CI quality gates (Travis CI, Coveralls).</li>
+                </ul></div>
+                <div><h3>Skills unlocked</h3><ul class="skills"><li class="skill">Python</li><li class="skill">QGIS plugins</li><li class="skill">CI/CD</li><li class="skill">Docs as code</li><li class="skill">UML</li></ul></div>
+            </div>
+            <p class="quote">Wrote documentation so good people actually read it. Legendary item, very rare drop.</p>
+        </div>
+    </section>
+
+    <section class="level" id="lv4" data-stage="3" data-lv="4" data-say="Packed: laptop, GeoNode, sunscreen.">
+        <div class="card">
+            <p class="lv-top"><span class="lv-badge">LEVEL 4</span><span class="lv-when">Apr – Jun 2019</span><span class="lv-where">Juba, South Sudan</span><span class="lv-mode">field mission</span></p>
+            <h2>Application Developer Consultant</h2>
+            <p class="org">United Nations Mission in South Sudan (UNMISS) · via Trygn</p>
+            <div class="cols">
+                <div><h3>Quests completed</h3><ul class="quests">
+                    <li>Mapped where information-sharing between mission units got stuck.</li>
+                    <li>Documented the technical governance requirements and deployed a portable GeoNode spatial data infrastructure.</li>
+                    <li>Trained staff on data cataloguing and access control in a complex emergency.</li>
+                </ul></div>
+                <div><h3>Skills unlocked</h3><ul class="skills"><li class="skill">GeoNode / SDI</li><li class="skill">Workflow mapping</li><li class="skill">Access control</li><li class="skill">Field deployment</li></ul></div>
+            </div>
+            <div class="effort">
+                <p class="meter"><span>Difficulty setting</span><span class="bar"><i style="--v:95%;--c:var(--pink)"></i></span><em>hard mode</em></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="level" id="lv5" data-stage="4" data-lv="5" data-say="Boss fight: drought, floods and cloud cover. Same season.">
+        <div class="card">
+            <p class="lv-top"><span class="lv-badge">LEVEL 5 · LONGEST LEVEL</span><span class="lv-when">Sep 2019 – Dec 2024</span><span class="lv-where">Nairobi &amp; Somalia, Puntland, Somaliland</span></p>
+            <h2>Application Specialist (Data, Information Management &amp; Systems)</h2>
+            <p class="org">SWALIM · Food and Agriculture Organization of the UN (FAO) Somalia</p>
+            <div class="cols">
+                <div><h3>Quests completed</h3><ul class="quests">
+                    <li>Built 10+ cloud-hosted decision-support platforms: drought (CDI) and flood monitoring, the river flow archive, ClimSeries climate time series, the Uptime sensor dashboard, FSNAU early warning and IPC dashboards.</li>
+                    <li>Automated satellite and tabular ETL pipelines that replaced spreadsheet reporting with near-real-time early warning.</li>
+                    <li>Built the spatial verification module of the BiMO cash-transfer framework, with k-anonymity and audit trails.</li>
+                    <li>Grew a network of focal points across FAO, ministries and humanitarian clusters.</li>
+                </ul></div>
+                <div><h3>Skills unlocked</h3><ul class="skills"><li class="skill">Early warning systems</li><li class="skill">ETL pipelines</li><li class="skill">CHIRPS / MODIS</li><li class="skill">Go microservices</li><li class="skill">Privacy-by-design</li><li class="skill">Load balancing</li><li class="skill">Training of trainers</li></ul></div>
+            </div>
+            <div class="loot"><span>🏆 <b>350,000+</b> households reached through BiMO</span><span>🗺️ <b>10+</b> platforms in production</span></div>
+        </div>
+    </section>
+
+    <section class="level side" id="lv5b" data-stage="4" data-lv="5" data-say="Side quest accepted. Main quest still running.">
+        <div class="card">
+            <p class="lv-top"><span class="lv-badge">SIDE QUEST</span><span class="lv-when">Nov 2023 – Mar 2024</span><span class="lv-where">Blantyre, Malawi &amp; remote</span></p>
+            <h2>Rapid Response Platform Consultant</h2>
+            <p class="org">UNICEF Malawi &amp; Malawi University of Science and Technology (MUST) · via iMMAP</p>
+            <div class="cols">
+                <div><h3>Quests completed</h3><ul class="quests">
+                    <li>Led design and launch of Malawi's national Disaster Response Portal (drp.must.ac.mw) and rapid-response geodata catalogue.</li>
+                    <li>Added custom GPT assistants for report triage, then ran workshops and wrote manuals so local staff run it themselves.</li>
+                </ul></div>
+                <div><h3>Skills unlocked</h3><ul class="skills"><li class="skill">Emergency response</li><li class="skill">Custom GPTs</li><li class="skill">Handover design</li></ul></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="level" id="lv6" data-stage="5" data-lv="6" data-say="Security clearance: granted. Snacks: not included.">
+        <div class="card">
+            <p class="lv-top"><span class="lv-badge">LEVEL 6</span><span class="lv-when">Oct 2024 – Mar 2025</span><span class="lv-where">East Jerusalem</span></p>
+            <h2>Information Management &amp; GIS Officer</h2>
+            <p class="org">UN Department of Safety and Security (UNDSS) · via iMMAP</p>
+            <div class="cols">
+                <div><h3>Quests completed</h3><ul class="quests">
+                    <li>Built the Security Information Operations Centre platform: incident maps, trends, convoys, missions and reports.</li>
+                    <li>Consolidated 185,164+ historical records in a normalised PostgreSQL/PostGIS and GeoDjango database.</li>
+                    <li>Deployed Copilot and Power Platform workflows under strict UN privacy controls, and coached teams on safe prompting.</li>
+                </ul></div>
+                <div><h3>Skills unlocked</h3><ul class="skills"><li class="skill">Security information management</li><li class="skill">GeoDjango</li><li class="skill">Microsoft Copilot</li><li class="skill">Power Platform</li><li class="skill">Data governance</li></ul></div>
+            </div>
+            <div class="effort">
+                <p class="meter"><span>Turnaround times</span><span class="bar"><i style="--v:92%;--c:var(--pink)"></i></span><em>tight</em></p>
+                <p class="meter"><span>Calm under pressure</span><span class="bar"><i style="--v:88%;--c:var(--good)"></i></span><em>required</em></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="level" id="lv7" data-stage="6" data-lv="7" data-say="Founder mode: on, whenever the projects are.">
+        <div class="card">
+            <p class="lv-top"><span class="lv-badge">LEVEL 7</span><span class="lv-when">Apr 2025 – Nov 2026</span><span class="lv-where">Nairobi &amp; Kampala</span><span class="lv-mode">part-time · project-based</span></p>
+            <h2>Senior Full-Stack &amp; AI Consultant</h2>
+            <p class="org">Geotechsys Africa</p>
+            <div class="cols">
+                <div><h3>Quests completed</h3><ul class="quests">
+                    <li>Uganda Multi Hazard Observatory System for the Office of the Prime Minister and FAO Uganda: weather, flood, drought and station monitors with district alerts.</li>
+                    <li>Uganda National Drought Monitoring Tool (CDI) for FAO Uganda.</li>
+                    <li>Own products: Shambaplan farm planning, UpTrace school transport, RootMaps community mapping, TelelFish aquaculture.</li>
+                    <li>Role-scoped AI assistants: 56 function-calling tools whose permissions are checked in code before the model runs.</li>
+                </ul></div>
+                <div><h3>Skills unlocked</h3><ul class="skills"><li class="skill">Product management</li><li class="skill">Golang</li><li class="skill">Microservices</li><li class="skill">Celery pipelines</li><li class="skill">Flutter</li><li class="skill">Gemini function calling</li><li class="skill">Adoption analytics</li></ul></div>
+            </div>
+            <div class="loot"><span>🧰 <b>56</b> assistant tools</span><span>📱 <b>4</b> products</span></div>
+        </div>
+    </section>
+
+    <section class="level" id="lv8" data-stage="6" data-lv="8" data-say="379 of 388 commits. The other 9 were friends.">
+        <div class="card">
+            <p class="lv-top"><span class="lv-badge">LEVEL 8</span><span class="lv-when">Jan – Oct 2026</span><span class="lv-where">Remote · Kenya / Rome</span><span class="lv-mode">multiclassing with Level 7</span></p>
+            <h2>GIS &amp; GeoAI Consultant</h2>
+            <p class="org">International Fund for Agricultural Development (IFAD) · via infom consulting GmbH</p>
+            <div class="cols">
+                <div><h3>Quests completed</h3><ul class="quests">
+                    <li>Primary developer of the Online Investment Validation Tool: rule checks plus a staged GeoAI road check, with Technical Officers approving every flag.</li>
+                    <li>Built Map IFAD, the portfolio maps dashboard for 90+ countries.</li>
+                    <li>Redesigned submission and review workflows across country units, hubs and HQ; wrote the Quick Start and role-by-role guides; ran training.</li>
+                </ul></div>
+                <div><h3>Skills unlocked</h3><ul class="skills"><li class="skill">GeoAI</li><li class="skill">Human-in-the-loop design</li><li class="skill">STAC catalogues</li><li class="skill">SSO (EntraID / Keycloak)</li><li class="skill">Workflow redesign</li></ul></div>
+            </div>
+            <div class="loot"><span>💾 <b>379 of 388</b> commits</span><span>🌍 <b>90+</b> countries supported</span></div>
+        </div>
+    </section>
+
+    <section class="level side" id="lv8b" data-stage="7" data-lv="8" data-say="Bonus level: the whole planet, in one script.">
+        <div class="card">
+            <p class="lv-top"><span class="lv-badge">BONUS LEVEL</span><span class="lv-when">2026</span><span class="lv-where">East Africa</span></p>
+            <h2>Google Earth Engine Apps</h2>
+            <p class="org">15 interactive apps for floods, drought, weather, soils, forests, rangelands, crops, water and cities</p>
+            <div class="cols">
+                <div><h3>Quests completed</h3><ul class="quests">
+                    <li>Sentinel-1 SAR flood mapping, VHI drought monitoring, RUSLE soil loss, crop mapping, urban heat islands and an SDG dashboard.</li>
+                </ul></div>
+                <div><h3>Skills unlocked</h3><ul class="skills"><li class="skill">Earth Engine</li><li class="skill">Sentinel-1/2</li><li class="skill">Random Forest</li></ul></div>
+            </div>
+            <div class="loot"><span>🛰️ <a href="./#earth-engine"><b>See the 15 apps</b></a></span></div>
+        </div>
+    </section>
+</main>
+
+<section class="evo-wrap" aria-labelledby="evo-h">
+    <h2 id="evo-h">The evolution chart 🧬</h2>
+    <p>Same person, eight upgrades. Click a character to make it talk.</p>
+    <ol class="evo" id="evo"></ol>
+</section>
+
+<section class="stats-wrap" aria-labelledby="stats-h">
+    <h2 id="stats-h">Effort &amp; dedication: the scoreboard</h2>
+    <p>The real numbers come from the CV and the portfolio. The pink ones are jokes.</p>
+    <div class="stats">
+        <div class="card stat"><div class="n" data-count="11" data-suffix="+">0</div><div class="l">years shipping geospatial systems</div><div class="s">since 2015</div></div>
+        <div class="card stat"><div class="n" data-count="90" data-suffix="+">0</div><div class="l">countries supported</div><div class="s">IFAD portfolio</div></div>
+        <div class="card stat"><div class="n" data-count="350000" data-suffix="+">0</div><div class="l">households reached via BiMO</div><div class="s">FAO Somalia</div></div>
+        <div class="card stat"><div class="n" data-count="30">0</div><div class="l">platforms in the portfolio</div><div class="s">plus 15 Earth Engine apps</div></div>
+        <div class="card stat"><div class="n" data-count="11">0</div><div class="l">countries worked in</div><div class="s">Kenya · Somalia · South Sudan · Malawi · Palestine · Uganda · Tanzania · Zambia · Benin · Netherlands · Ethiopia</div></div>
+        <div class="card stat joke"><div class="n">∞</div><div class="l">cups of chai</div><div class="s">not audited</div></div>
+        <div class="card stat joke"><div class="n" data-count="0">0</div><div class="l">maps shipped without a legend</div><div class="s">that we know of</div></div>
+        <div class="card stat joke"><div class="n" data-count="1">0</div><div class="l">reprojection crises averted per week</div><div class="s">EPSG:4326 sends regards</div></div>
+    </div>
+</section>
+
+<section class="boss" id="boss" aria-labelledby="boss-h">
+    <div class="boss-sensei" id="boss-sensei" data-char="7" role="img" aria-label="Cartoon of Kevin as a GIS Sensei with an afro and a stick fishing rod"></div>
+    <h2 id="boss-h">Final boss: your hiring decision 🐉</h2>
+    <p>The student has become the Sensei. Grab the full CV for every role, date and skill: product leadership, geospatial and data engineering, early warning, and applied AI.</p>
+    <a class="dl" id="dl" href="resources/pdf/Kevin_Kipyegon_Ngeno_CV.pdf" download="Kevin_Kipyegon_Ngeno_CV.pdf">
+        <span class="fill" aria-hidden="true"></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        <span>Download CV (PDF)</span>
+    </a>
+    <span class="dl-status" id="dl-status" aria-live="polite"></span>
+    <p class="alt-links">Or <a href="mailto:kngeno.kevin@gmail.com">send a side quest by email</a> · <a href="./">back to the portfolio</a></p>
+</section>
+
+<footer>Kevin Kipyegon Ng'eno · Nairobi, Kenya · Thanks for playing.</footer>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // ---- The character: one SVG, eight evolution stages (outfit, face, tool and extras switch by data-stage)
+    var RANKS = [
+        ['Clueless Rookie', '2010', 'Holds a screwdriver. Not sure which end.'],
+        ['Determined Student', '2011–15', 'Ranging pole in hand, coordinate systems in the brain.'],
+        ['Caffeinated Code Wrangler', '2015–19', 'Runs on PostGIS and coffee. Mostly coffee.'],
+        ['Field Agent, Sunscreen Class', '2019', 'Safari hat, GPS unit, zero fear of Juba heat.'],
+        ['Early Warning Ranger', '2019–24', 'Brings an umbrella to every flood model.'],
+        ['Calm-Under-Fire Ops Specialist', '2024–25', 'Headset on. Panic off.'],
+        ['Senior Full-Stack & AI Consultant', '2025–26', 'Blazer on, full stack shipped, charts that only go up.'],
+        ['GIS Sensei', '2026 →', 'Has seen every projection. Strokes beard, goes fishing, lets the pipelines run themselves.'],
+    ];
+    var CHAR = ''
+      + '<svg class="char" viewBox="0 -16 100 146" aria-hidden="true">'
+      + '<g class="st st7 aura"><circle cx="50" cy="68" r="50" fill="url(#auraG)"/></g>'
+      + '<ellipse cx="50" cy="126" rx="22" ry="4" fill="rgba(0,0,0,.13)"/>'
+      // behind the body
+      + '<g class="st st1"><rect x="25" y="58" width="14" height="28" rx="5" fill="#1f5a40"/></g>'
+      + '<g class="st st4"><circle cx="50" cy="40" r="21.5" fill="#f5c518"/></g>'
+      // legs
+      + '<g class="leg-a"><rect x="42" y="90" width="9" height="30" rx="4" fill="var(--pants)"/><rect x="38" y="116" width="15" height="7" rx="3" fill="var(--shoe)"/></g>'
+      + '<g class="leg-b"><rect x="50" y="90" width="9" height="30" rx="4" fill="var(--pants)" style="filter:brightness(1.12)"/><rect x="49" y="116" width="15" height="7" rx="3" fill="var(--shoe)"/></g>'
+      // torso + outfit overlays
+      + '<rect x="34" y="56" width="32" height="40" rx="10" fill="var(--shirt)"/>'
+      + '<g class="st st1"><path d="M46 58v12M54 58v12" stroke="#fff" stroke-width="1.5"/><rect x="36" y="57" width="4" height="22" rx="2" fill="#1f5a40"/><rect x="60" y="57" width="4" height="22" rx="2" fill="#1f5a40"/><text x="50" y="88" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" font-family="sans-serif">GIS</text></g>'
+      + '<g class="st st2"><rect x="40" y="79" width="20" height="10" rx="3" fill="rgba(0,0,0,.22)"/><path d="M46 58v9M54 58v9" stroke="#9aa3b2" stroke-width="1.5"/></g>'
+      + '<g class="st st3"><rect x="34" y="58" width="12" height="36" rx="5" fill="#7d6b45"/><rect x="54" y="58" width="12" height="36" rx="5" fill="#7d6b45"/><rect x="36" y="70" width="8" height="7" rx="1.5" fill="#66573a"/><rect x="56" y="70" width="8" height="7" rx="1.5" fill="#66573a"/></g>'
+      + '<g class="st st4"><path d="M50 58v36" stroke="#c99a00" stroke-width="1.6"/><rect x="38" y="74" width="7" height="2" fill="#c99a00"/><rect x="55" y="74" width="7" height="2" fill="#c99a00"/></g>'
+      + '<g class="st st5"><rect x="34" y="58" width="32" height="32" rx="7" fill="#1d3557"/><rect x="34" y="77" width="32" height="4" fill="#e9edf3"/><rect x="40" y="62" width="9" height="6" rx="1" fill="#e9edf3"/></g>'
+      + '<g class="st st6"><path d="M34 66 Q34 56 44 56 L48 84 L34 92Z M66 66 Q66 56 56 56 L52 84 L66 92Z" fill="#243b6b"/><path d="M48 58h4l1 4-1.5 16-1.5 3-1.5-3L47 62Z" fill="#e2557a"/></g>'
+      + '<g class="st st7"><path d="M40 57 L55 80 M60 57 L45 80" stroke="#d9d9cf" stroke-width="3"/><rect x="34" y="80" width="32" height="5" fill="#111"/><path d="M50 85 l-5 9 M50 85 l4 10" stroke="#111" stroke-width="3" stroke-linecap="round"/></g>'
+      // back arm
+      + '<g class="backarm"><rect x="32" y="60" width="8" height="24" rx="4" fill="var(--sleeve)"/><circle cx="36" cy="86" r="4.2" fill="var(--skin)"/></g>'
+      // head
+      + '<g class="st st7 afro"><circle cx="50" cy="22" r="15" fill="#1b1f2a"/><circle cx="36" cy="27" r="12" fill="#1b1f2a"/><circle cx="64" cy="27" r="12" fill="#1b1f2a"/><circle cx="30" cy="38" r="9" fill="#1b1f2a"/><circle cx="70" cy="38" r="9" fill="#1b1f2a"/><circle cx="41" cy="13" r="9" fill="#1b1f2a"/><circle cx="59" cy="13" r="9" fill="#1b1f2a"/><circle cx="50" cy="8" r="8" fill="#1b1f2a"/><circle cx="44" cy="14" r="2" fill="#3a3f4c"/><circle cx="62" cy="22" r="1.6" fill="#3a3f4c"/><path d="M58 10q4-1 6 2" stroke="#9aa3b2" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>'
+      + '<circle cx="50" cy="40" r="17" fill="var(--skin)"/>'
+      + '<g class="st st7"><path d="M35 34q6-9 15-9t15 9q-4-4-15-4t-15 4z" fill="#1b1f2a"/></g>'
+      + '<g class="st st7 beard"><path d="M33.5 38Q33.5 57 50 63.5Q66.5 57 66.5 38Q64 48 57.5 51.5Q50 54 42.5 51.5Q36 48 33.5 38Z" fill="#1b1f2a"/><path d="M43.5 47.2q6.5-3.6 13 0q-6.5 2-13 0z" fill="#1b1f2a"/><path d="M47 56q2 3 1 5.5M53 55.5q1.5 3.5 -.5 6" stroke="#6b7385" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>'
+      // faces
+      + '<g class="st st0"><circle cx="44" cy="40" r="2" fill="#1b1f2a"/><circle cx="56" cy="40" r="2" fill="#1b1f2a"/><path d="M40 31 q4 -4 8 -1" stroke="#1b1f2a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M52 34h7" stroke="#1b1f2a" stroke-width="2" stroke-linecap="round"/><ellipse cx="50" cy="49.5" rx="2.4" ry="3" fill="#1b1f2a"/>'
+      +   '<circle cx="44" cy="40" r="5.5" fill="rgba(255,255,255,.25)" stroke="#1b1f2a" stroke-width="1.6"/><circle cx="56" cy="40" r="5.5" fill="rgba(255,255,255,.25)" stroke="#1b1f2a" stroke-width="1.6"/><path d="M49.5 40h1" stroke="#1b1f2a" stroke-width="1.6"/></g>'
+      + '<g class="st st1"><path d="M40 33 l7 3 M60 33 l-7 3" stroke="#1b1f2a" stroke-width="2.6" stroke-linecap="round"/><circle cx="44" cy="40" r="2" fill="#1b1f2a"/><circle cx="56" cy="40" r="2" fill="#1b1f2a"/><rect x="44.5" y="46.5" width="11" height="4.5" rx="1" fill="#fff" stroke="#1b1f2a" stroke-width="1.2"/><path d="M48 46.5v4.5M52 46.5v4.5" stroke="#1b1f2a" stroke-width=".8"/></g>'
+      + '<g class="st st2"><path d="M41 40h6M53 40h6" stroke="#1b1f2a" stroke-width="2.4" stroke-linecap="round"/><path d="M41 43.5q3 2 6 0M53 43.5q3 2 6 0" stroke="#5c3a24" stroke-width="1.2" fill="none"/><path d="M45 49q2.5-2 5 0q2.5 2 5 0" stroke="#1b1f2a" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>'
+      + '<g class="st st3"><path d="M40 33q4-3 8 0M52 33q4-3 8 0" stroke="#1b1f2a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="44" cy="39.5" r="2.2" fill="#1b1f2a"/><circle cx="56" cy="39.5" r="2.2" fill="#1b1f2a"/><path d="M43 45.5Q50 55 57 45.5Z" fill="#fff" stroke="#1b1f2a" stroke-width="1.6" stroke-linejoin="round"/></g>'
+      + '<g class="st st4"><path d="M40 34h7M53 32q4-2.5 7 1" stroke="#1b1f2a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="44" cy="40" r="2" fill="#1b1f2a"/><path d="M53.5 40.5q2.5-2.5 5 0" stroke="#1b1f2a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M45 49Q51 51 56 46" stroke="#1b1f2a" stroke-width="2" fill="none" stroke-linecap="round"/></g>'
+      + '<g class="st st5"><path d="M40 34h7M53 34h7" stroke="#1b1f2a" stroke-width="2" stroke-linecap="round"/><circle cx="44" cy="40" r="2" fill="#1b1f2a"/><circle cx="56" cy="40" r="2" fill="#1b1f2a"/><path d="M45 48q5 3 10 0" stroke="#1b1f2a" stroke-width="2" fill="none" stroke-linecap="round"/></g>'
+      + '<g class="st st6"><path d="M40 33.5q4-2 7 0M53 33.5q4-2 7 0" stroke="#1b1f2a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M41 41q3-4 6 0M53 41q3-4 6 0" stroke="#1b1f2a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M43 45.5Q50 56 57 45.5Z" fill="#fff" stroke="#1b1f2a" stroke-width="1.6" stroke-linejoin="round"/><circle cx="40" cy="46" r="2.2" fill="#e2557a" opacity=".35"/><circle cx="60" cy="46" r="2.2" fill="#e2557a" opacity=".35"/></g>'
+      + '<g class="st st7"><path d="M40 35q4-1.5 8 1M52 36q4-2.5 8-1" stroke="#9aa3b2" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M41 40.5q3 3 6 0M53 40.5q3 3 6 0" stroke="#1b1f2a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M46 49q4 3 8 0" stroke="#e7b49a" stroke-width="2" fill="none" stroke-linecap="round"/></g>'
+      + '<g class="st st7 stroking"><path d="M37 62L29 79L44 64" stroke="var(--sleeve)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 62L29 79L44 64" stroke="#d9d9cf" stroke-width="8.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><ellipse cx="45.5" cy="62.5" rx="4.6" ry="4" fill="var(--skin)"/><path d="M43 60.5q2.5-1.5 5 0" stroke="#6b4a32" stroke-width=".8" fill="none"/></g>'
+      // headwear
+      + '<g class="st st1"><path d="M34 33q16-16 32 0z" fill="#2f9e6b"/><rect x="26" y="31" width="14" height="4" rx="2" fill="#2a8c5f"/></g>'
+      + '<g class="st st2"><path d="M32 40Q32 16 50 16Q68 16 68 40" stroke="#111" stroke-width="3.5" fill="none"/><rect x="28" y="35" width="7" height="12" rx="3" fill="#e2557a"/><rect x="65" y="35" width="7" height="12" rx="3" fill="#e2557a"/></g>'
+      + '<g class="st st3 hat"><ellipse cx="50" cy="27" rx="27" ry="5" fill="#b08d57"/><path d="M36 27Q50 5 64 27Z" fill="#c9a46a"/><rect x="36" y="23" width="28" height="3.5" fill="#7d6b45"/></g>'
+      + '<g class="st st5"><path d="M33 40Q33 18 50 18Q67 18 67 40" stroke="#1b1f2a" stroke-width="3" fill="none"/><rect x="30" y="36" width="6" height="10" rx="2.5" fill="#1b1f2a"/><rect x="64" y="36" width="6" height="10" rx="2.5" fill="#1b1f2a"/><path d="M66 45Q65 53 56 51" stroke="#1b1f2a" stroke-width="2" fill="none"/><circle cx="55.5" cy="51" r="1.8" fill="#1b1f2a"/></g>'
+      // front arm + tools (they swing with the arm)
+      + '<g class="arm"><rect x="60" y="60" width="8" height="26" rx="4" fill="var(--sleeve)"/>'
+      +   '<g class="st st0"><path d="M64.5 80V68" stroke="#9aa3b2" stroke-width="2"/><rect x="62" y="80" width="5" height="10" rx="1.5" fill="#e2557a"/></g>'
+      +   '<g class="st st1 pole"><rect x="67.5" y="38" width="3.5" height="82" fill="#fff" stroke="#1b1f2a" stroke-width=".8"/><rect x="67.5" y="38" width="3.5" height="10" fill="#e2557a"/><rect x="67.5" y="58" width="3.5" height="10" fill="#e2557a"/><rect x="67.5" y="78" width="3.5" height="10" fill="#e2557a"/><rect x="67.5" y="98" width="3.5" height="10" fill="#e2557a"/></g>'
+      +   '<g class="st st2"><rect x="63" y="80" width="11" height="12" rx="2" fill="#fff" stroke="#1b1f2a" stroke-width="1.2"/><path d="M74 83q5 0 5 3.5T74 90" stroke="#1b1f2a" stroke-width="1.2" fill="none"/><text x="68.5" y="89" text-anchor="middle" font-size="5" font-family="sans-serif" fill="#e2557a">♥</text><g class="steam"><path d="M66 77q-2-3 0-6t0-6M71 77q-2-3 0-6t0-6" stroke="#9aa3b2" stroke-width="1.3" fill="none" stroke-linecap="round"/></g></g>'
+      +   '<g class="st st3"><rect x="62" y="78" width="10" height="16" rx="2" fill="#2b2f3a"/><rect x="63.5" y="80" width="7" height="7" rx="1" fill="#8fe3b0"/><circle cx="67" cy="83.5" r="1.2" fill="#e2557a"/><path d="M70 78v-7" stroke="#2b2f3a" stroke-width="1.6"/></g>'
+      +   '<g class="st st4"><path d="M66 92V14" stroke="#1b1f2a" stroke-width="2"/><path d="M66 92q0 5 -4 4" stroke="#1b1f2a" stroke-width="2" fill="none"/><path class="canopy" d="M38 16Q66 -14 94 16Q87 11 80 16Q73 11 66 16Q59 11 52 16Q45 11 38 16Z" fill="#e2557a" stroke="#b8395c" stroke-width="1"/></g>'
+      +   '<g class="st st5"><rect x="62" y="79" width="8" height="14" rx="2" fill="#1b1f2a"/><path d="M68 79v-9" stroke="#1b1f2a" stroke-width="1.8"/><path d="M64 83h4M64 85.5h4M64 88h4" stroke="#9aa3b2" stroke-width=".9"/><circle cx="66" cy="73" r="1" fill="#f2a516" class="blinky"/></g>'
+      +   '<g class="st st6"><rect x="62" y="82" width="22" height="15" rx="2" fill="#e8f1ff" stroke="#1b1f2a" stroke-width="1.5"/><path d="M65 93l4-4 3 2 4-5 5 2" fill="none" stroke="#1f9d6b" stroke-width="1.6"/><path d="M79 86l2-1.5 .5 2.2" fill="none" stroke="#1f9d6b" stroke-width="1.2"/></g>'
+      +   '<g class="st st7"><path d="M62 92Q78 46 96 2" stroke="#8b5a2b" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M80 44l4-3M88 24l-3.5-2" stroke="#8b5a2b" stroke-width="1.6" stroke-linecap="round"/><path d="M96 2Q101 40 99 72" stroke="#9aa3b2" stroke-width=".8" fill="none"/><circle cx="99.5" cy="58" r="3" fill="#e2557a"/><path d="M96.5 58h6" stroke="#fff" stroke-width="1.6"/>'
+      +     '<g class="fish"><path d="M99 72q-7 3-7 8q0 5 7 8q6-2 7-8q4-4 5 0q-1 4-5 0q-1-6-7-8z" fill="#4ea8de" stroke="#1b1f2a" stroke-width=".9"/><circle cx="96.5" cy="78.5" r="1" fill="#1b1f2a"/></g></g>'
+      +   '<circle cx="64" cy="88" r="4.5" fill="var(--skin)"/>'
+      + '</g>'
+      // extras
+      + '<g class="st st0 qmark"><text x="70" y="14" font-size="20" font-weight="700" font-family="sans-serif" fill="#e2557a">?</text></g>'
+      + '<g class="st st0 sweat"><path d="M33 33q-3 5 0 6.5q3-1.5 0-6.5z" fill="#7cc4ff"/></g>'
+      + '<g class="st st4 rain"><path d="M30 -4l-2 6M46 -10l-2 6M84 -2l-2 6M22 8l-2 6M92 10l-2 6" stroke="#5aa9e6" stroke-width="1.6" stroke-linecap="round"/></g>'
+      + '<g class="st st7 sparkle"><path d="M18 30l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM88 30l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#f2a516"/></g>'
+      + '</svg>';
+    function mountChar(el, stage) { el.innerHTML = CHAR; el.dataset.stage = stage; }
+    [].slice.call(document.querySelectorAll('[data-char]')).forEach(function (el) { mountChar(el, el.dataset.char); });
+
+
+    // Click (or tap) any character: it jumps and says something about its stage
+    var QUIPS = [
+        ['Which end of the screwdriver goes in?', 'Is GIS a kind of food?', 'I pressed a button. Something happened.'],
+        ['One more lab report and I am an engineer!', 'Datum? I barely know her.', 'Hold the pole straight, they said.'],
+        ['Coffee → code → bugs → coffee.', 'It works on my machine.', 'PostGIS is love. PostGIS is life.'],
+        ['Hat stays on. Sunscreen stays on.', 'GPS says we are here. Probably.', 'GeoNode deployed. Lunch not found.'],
+        ['The flood model says: umbrella.', 'Is it raining or is that a NetCDF?', 'CHIRPS chirps, I listen.'],
+        ['Copy that. All stations calm.', 'Breathe in. Validate. Breathe out.', 'k-anonymity: everyone is a mystery.'],
+        ['Shipped it. Again.', 'Full stack, half coffee.', 'The chart only goes up. Do not ask how.'],
+        ['Patience. The fish, like the data, will come.', 'Hmm. Yes. Interesting projection.', 'The pipeline runs. I fish.'],
+    ];
+    document.addEventListener('click', function (e) {
+        var el = e.target.closest && e.target.closest('[data-char]');
+        if (!el || el.closest('.runner')) return;
+        var st = +el.dataset.stage || 0, list = QUIPS[st];
+        el.classList.remove('boing'); void el.offsetWidth; el.classList.add('boing');
+        var q = document.createElement('div');
+        q.className = 'quip'; q.textContent = list[Math.floor(Math.random() * list.length)];
+        var r = el.getBoundingClientRect();
+        q.style.left = (r.left + r.width / 2) + 'px'; q.style.top = (r.top - 6) + 'px';
+        document.body.appendChild(q);
+        setTimeout(function () { q.remove(); }, 2500);
+    });
+
+
+    // Hero: the rookie waits 3 s, walks, runs, dives into the flat Earth and comes out a GIS Sensei
+    (function () {
+        var stage = document.getElementById('hero-stage');
+        if (!stage || !stage.animate) return;
+        var mover = document.getElementById('hero-mover'), ch = document.getElementById('hero-char');
+        var say = document.getElementById('hero-say'), fe = document.getElementById('flat-earth'), btn = document.getElementById('replay');
+        var timers = [];
+        function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+        function talk(t) { say.textContent = t; say.classList.toggle('on', !!t); }
+        function move(frames, ms, easing) { return mover.animate(frames, { duration: ms, easing: easing || 'linear', fill: 'forwards' }).finished; }
+        function burst(x, y) {
+            var colors = ['#f2a516', '#2f6fde', '#1f9d6b', '#e2557a'];
+            for (var i = 0; i < 18; i++) {
+                var b = document.createElement('i'), a = Math.PI * 2 * i / 18, d = 50 + Math.random() * 40;
+                b.className = 'burst'; b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.background = colors[i % 4];
+                stage.appendChild(b);
+                b.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + Math.cos(a) * d + 'px,' + Math.sin(a) * d * 0.6 + 'px) scale(.3) rotate(240deg)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.2,.8,.3,1)' }).finished.then(function (el) { return function () { el.remove(); }; }(b));
+            }
+        }
+        function reset() {
+            timers.forEach(clearTimeout); timers = [];
+            mover.getAnimations().forEach(function (a) { a.cancel(); });
+            mountChar(ch, 0); ch.classList.remove('moving'); fe.classList.remove('wobble'); talk(''); btn.hidden = true;
+        }
+        function play() {
+            reset();
+            if (reduce) return;
+            later(function () { talk('Wait… is the Earth flat? Only one way to find out.'); }, 900);
+            later(function () {
+                var target = fe.offsetLeft + fe.offsetWidth / 2 - mover.offsetWidth / 2;
+                var walkTo = target * 0.42, runTo = target * 0.8, peak = (runTo + target) / 2;
+                ch.style.setProperty('--stride', '0.45s'); ch.classList.add('moving');
+                move([{ transform: 'translateX(0)' }, { transform: 'translateX(' + walkTo + 'px)' }], 1900)
+                .then(function () {
+                    talk('To the map! Ruuun!'); ch.style.setProperty('--stride', '0.16s');
+                    return move([{ transform: 'translateX(' + walkTo + 'px)' }, { transform: 'translateX(' + runTo + 'px)' }], 650, 'ease-in');
+                }).then(function () {
+                    talk('Cannonball!'); ch.classList.remove('moving');
+                    return move([
+                        { transform: 'translate(' + runTo + 'px,0) rotate(0)' },
+                        { transform: 'translate(' + peak + 'px,-80px) rotate(-200deg) scale(.9)', offset: 0.55 },
+                        { transform: 'translate(' + target + 'px,26px) rotate(-360deg) scale(.15)', opacity: 0 }
+                    ], 850, 'ease-in');
+                }).then(function () {
+                    talk(''); fe.classList.remove('wobble'); void fe.offsetWidth; fe.classList.add('wobble');
+                    later(function () {
+                        mountChar(ch, 7);
+                        burst(target + mover.offsetWidth / 2, stage.offsetHeight - 40);
+                        move([
+                            { transform: 'translate(' + target + 'px,30px) scale(.2)', opacity: 0 },
+                            { transform: 'translate(' + target + 'px,-30px) scale(1.12)', opacity: 1, offset: 0.6 },
+                            { transform: 'translate(' + target + 'px,0) scale(1)', opacity: 1 }
+                        ], 900, 'cubic-bezier(.2,1.4,.4,1)').then(function () {
+                            talk('The Earth is round. Maps are flat. I am the GIS Sensei.');
+                            btn.hidden = false;
+                            later(function () { talk(''); }, 4500);
+                        });
+                    }, 450);
+                });
+            }, 3000);
+        }
+        btn.addEventListener('click', play);
+        play();
+    })();
+
+    // Evolution chart
+    var evo = document.getElementById('evo');
+    evo.innerHTML = RANKS.map(function (r, i) {
+        return '<li style="--i:' + i + '"><div class="fig" data-char="' + i + '"></div><b>' + r[0] + '</b><em>' + r[1] + '</em><small>' + r[2] + '</small></li>';
+    }).join('');
+    [].slice.call(evo.querySelectorAll('[data-char]')).forEach(function (el) { mountChar(el, el.dataset.char); });
+    new IntersectionObserver(function (en, obs) { if (en[0].isIntersecting) { evo.classList.add('seen'); obs.disconnect(); } }, { threshold: 0.2 }).observe(evo);
+
+    var $ = function (s) { return document.querySelector(s); };
+    var levels = [].slice.call(document.querySelectorAll('.level'));
+    var quest = $('#quest'), runner = $('#runner'), fill = $('#road-fill'), speech = $('#speech');
+    var hudLvl = $('#hud-lvl'), hudXp = $('#hud-xp'), hudSkills = $('#hud-skills'), xpBar = hudXp.parentNode;
+    var skillsFound = 0, current = -1, idleTimer;
+    var runnerChar = $('#runner-char'), hudRank = $('#hud-rank');
+
+    // Skill badges get a stagger index for the pop-in animation
+    levels.forEach(function (lv) {
+        [].slice.call(lv.querySelectorAll('.skill')).forEach(function (s, i) { s.style.setProperty('--i', i); });
+    });
+
+    function toast(html) {
+        var t = document.createElement('div');
+        t.className = 'toast'; t.innerHTML = html;
+        var box = $('#toasts');
+        while (box.children.length > 2) box.firstChild.remove();
+        box.appendChild(t);
+        setTimeout(function () { t.remove(); }, 2700);
+    }
+
+    function reveal(lv) {
+            if (lv.classList.contains('seen')) return;
+            lv.classList.add('seen');
+            var n = lv.querySelectorAll('.skill').length;
+            skillsFound += n;
+            hudSkills.textContent = skillsFound;
+            var title = lv.querySelector('h2').textContent;
+            toast(lv.classList.contains('side') ? '⭐ Side quest: <b>' + title + '</b>' : '⬆ Level up! <b>' + title + '</b> · +' + n + ' skills');
+    }
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) reveal(e.target); });
+    }, { threshold: 0.35 });
+    levels.forEach(function (lv) { io.observe(lv); });
+
+    function onScroll() {
+        document.body.classList.remove('idle');
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(function () { document.body.classList.add('idle'); }, 220);
+
+        var r = quest.getBoundingClientRect();
+        var focus = window.innerHeight * 0.45;
+        var y = Math.max(0, Math.min(r.height - 60, focus - r.top));
+        runner.style.top = y + 'px';
+        fill.style.height = y + 'px';
+
+        var page = document.documentElement;
+        var pct = Math.max(0, Math.min(100, page.scrollTop / (page.scrollHeight - innerHeight) * 100));
+        hudXp.style.width = pct + '%';
+        xpBar.setAttribute('aria-valuenow', Math.round(pct));
+
+        // The level whose card is under the runner
+        var idx = -1;
+        levels.forEach(function (lv, i) {
+            var b = lv.getBoundingClientRect();
+            if (b.top < focus + 40) idx = i;
+            if (b.bottom < 0) reveal(lv);   // scrolled or jumped past: still counts
+        });
+        if (idx !== current) {
+            current = idx;
+            var st = idx >= 0 ? +levels[idx].dataset.stage : 0;
+            if (String(st) !== runnerChar.dataset.stage) {
+                var prev = +runnerChar.dataset.stage;
+                runnerChar.dataset.stage = st;
+                hudRank.textContent = RANKS[st][0];
+                if (!reduce) { runnerChar.classList.remove('evolve'); void runnerChar.offsetWidth; runnerChar.classList.add('evolve'); }
+                if (st > prev) toast('✨ Evolved: <b>' + RANKS[prev][0] + '</b> → <b>' + RANKS[st][0] + '</b>');
+            }
+            if (idx >= 0) {
+                hudLvl.textContent = levels[idx].dataset.lv;
+                speech.textContent = levels[idx].dataset.say;
+                speech.classList.add('on');
+            } else speech.classList.remove('on');
+        }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    // Scoreboard count-up
+    function fmt(n) { return n.toLocaleString('en-US'); }
+    var counted = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            counted.unobserve(e.target);
+            var el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
+            if (reduce || end === 0) { el.textContent = fmt(end) + suf; return; }
+            var t0 = performance.now(), dur = 1400;
+            (function tick(t) {
+                var p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+                el.textContent = fmt(v) + (p === 1 ? suf : '');
+                if (p < 1) requestAnimationFrame(tick);
+            })(t0);
+        });
+    }, { threshold: 0.6 });
+    [].slice.call(document.querySelectorAll('[data-count]')).forEach(function (el) { counted.observe(el); });
+
+    // Download: a quick "loading bar" and confetti, then the browser's own download
+    var dl = $('#dl'), status = $('#dl-status');
+    var lines = ['Compiling 11 years of experience…', 'Reprojecting skills to EPSG:4326…', 'Removing typos (hopefully all of them)…', 'Ready. Good luck with the boss fight!'];
+    dl.addEventListener('click', function () {
+        var sensei = $('#boss-sensei');
+        sensei.classList.remove('bow'); void sensei.offsetWidth; sensei.classList.add('bow');
+        if (reduce) { status.textContent = 'Download started.'; return; }
+        dl.classList.remove('loading'); void dl.offsetWidth; dl.classList.add('loading');
+        lines.forEach(function (l, i) { setTimeout(function () { status.textContent = l; }, i * 380); });
+        var colors = ['#2f6fde', '#f2a516', '#1f9d6b', '#e2557a', '#1b1f2a'];
+        for (var i = 0; i < 60; i++) {
+            var c = document.createElement('i');
+            c.className = 'confetti';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.background = colors[i % colors.length];
+            c.style.animationDuration = (1.6 + Math.random() * 1.6) + 's';
+            c.style.animationDelay = (Math.random() * 0.4) + 's';
+            document.body.appendChild(c);
+            setTimeout(function (el) { el.remove(); }, 3800, c);
+        }
+    });
+})();
+</script>
+</body>
+</html>
