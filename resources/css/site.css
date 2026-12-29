@@ -1,4 +1,5 @@
-/* Three designs on <html data-template>: atlas (maps), insight (dashboards), catalog (data);
+/* Five designs on <html data-template>: atlas (maps), insight (dashboards), catalog (data),
+   water (rivers), agroforestry (trees);
    each with day and night palettes on <html data-mode>. */
 
 /* ---------- Shared tokens ---------- */
@@ -80,6 +81,46 @@ html[data-template="catalog"][data-mode="dark"] {
     --chip-bg: #1b1f24; --chip-text: #cfcec8;
 }
 
+/* ---------- Water: rivers & flow ---------- */
+html[data-template="water"] {
+    --font-body: 'Figtree', system-ui, sans-serif;
+    --font-head: 'Figtree', system-ui, sans-serif;
+    --font-meta: 'Figtree', system-ui, sans-serif;
+    --radius: 6px; --radius-sm: 6px; --chip-radius: 4px;
+    --bg: #f5f9fa; --veil: linear-gradient(90deg, #f5f9fa 30%, rgba(245, 249, 250, 0.55)); --map-filter: grayscale(1); --map-opacity: 0.3;
+    --surface: #ffffff; --surface-blur: none; --media-bg: #e8f0f3;
+    --text: #0b2836; --text-2: #35505d; --muted: #58717d; --border: #d5e1e6;
+    --accent: #0a6484; --accent-contrast: #fff; --accent-soft: rgba(10, 100, 132, 0.09);
+    --chip-bg: #e9f1f4; --chip-text: #35505d; --shadow: none;
+}
+html[data-template="water"][data-mode="dark"] {
+    --bg: #081b25; --veil: linear-gradient(90deg, #081b25 30%, rgba(8, 27, 37, 0.7)); --map-filter: grayscale(1) invert(1); --map-opacity: 0.2;
+    --surface: #0e2632; --media-bg: #0c222d;
+    --text: #e6f0f4; --text-2: #b4c8d1; --muted: #86a0ac; --border: #1e3b49;
+    --accent: #7cc4de; --accent-contrast: #081b25; --accent-soft: rgba(124, 196, 222, 0.13);
+    --chip-bg: #143140; --chip-text: #c0d2da;
+}
+
+/* ---------- Agroforestry: trees & land ---------- */
+html[data-template="agroforestry"] {
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-head: 'Fraunces', Georgia, serif;
+    --font-meta: 'Inter', system-ui, sans-serif;
+    --radius: 10px; --radius-sm: 8px; --chip-radius: 999px;
+    --bg: #f3f6ef; --veil: linear-gradient(180deg, rgba(243, 246, 239, 0.4), #f3f6ef); --map-filter: grayscale(1) sepia(0.4) hue-rotate(50deg); --map-opacity: 0.2;
+    --surface: #fcfdfa; --surface-blur: none; --media-bg: #e6ecde;
+    --text: #1d2b1b; --text-2: #40503d; --muted: #617060; --border: #d6dfcd;
+    --accent: #3d5e35; --accent-contrast: #fff; --accent-soft: rgba(61, 94, 53, 0.1);
+    --chip-bg: #e9efe2; --chip-text: #40503d; --shadow: none; --soil: #b07040;
+}
+html[data-template="agroforestry"][data-mode="dark"] {
+    --bg: #131a12; --veil: linear-gradient(180deg, rgba(19, 26, 18, 0.5), #131a12); --map-filter: grayscale(1) invert(1); --map-opacity: 0.13;
+    --surface: #1a2318; --media-bg: #172015;
+    --text: #e9efe3; --text-2: #bfcab7; --muted: #8f9d88; --border: #2d3a29;
+    --accent: #a3c692; --accent-contrast: #131a12; --accent-soft: rgba(163, 198, 146, 0.13);
+    --chip-bg: #243021; --chip-text: #c9d3c1; --soil: #cf9566;
+}
+
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
@@ -146,10 +187,9 @@ ul, ol { padding: 0; list-style: none; }
 .design-switch a:hover { color: var(--accent); }
 .design-switch a[aria-current="page"] { background: var(--accent); color: var(--accent-contrast); }
 .design-switch .icon { width: 0.95rem; height: 0.95rem; }
-@media (max-width: 640px) {
-    .design-switch span { display: none; }
-    .design-switch a { padding: 0 0.6rem; }
-}
+/* Only the current design shows its name; the rest keep theirs for screen readers and tooltips */
+.design-switch a:not([aria-current="page"]) { position: relative; padding: 0 0.55rem; }
+.design-switch a:not([aria-current="page"]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .mode-toggle {
     width: 2.5rem; height: 2.5rem; display: grid; place-items: center;
     border: 1px solid var(--border); border-radius: 999px;
@@ -614,6 +654,119 @@ html[data-template="catalog"] .tag { font-family: var(--font-meta); font-size: 0
     .type:nth-child(3n) { border-right: 1px solid var(--border); }
     .type:nth-child(2n) { border-right: 0; }
     .type:nth-child(-n+4) { border-bottom: 1px solid var(--border); }
+}
+
+/* ======================================================================
+   WATER: one calm column under a hydrograph of the work
+   ====================================================================== */
+html[data-template="water"] .bg-map, html[data-template="water"] .bg-veil,
+html[data-template="agroforestry"] .bg-map, html[data-template="agroforestry"] .bg-veil {
+    position: absolute; height: 640px; bottom: auto;
+    -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent); mask-image: linear-gradient(180deg, #000 35%, transparent);
+}
+html[data-template="water"] .shell { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; display: flex; flex-direction: column; }
+html[data-template="water"] .intro, html[data-template="agroforestry"] .intro { display: contents; }
+html[data-template="water"] .hero { order: 1; padding: 6.5rem 0 2.5rem; max-width: 760px; }
+html[data-template="water"] .feature { order: 2; }
+html[data-template="water"] .tabs { order: 3; }
+html[data-template="water"] main { order: 4; }
+html[data-template="water"] .footer { order: 5; }
+html[data-template="water"] .hero .eyebrow, html[data-template="agroforestry"] .hero .eyebrow { display: none; }
+html[data-template="water"] .eyebrow, html[data-template="agroforestry"] .eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.86rem; }
+html[data-template="water"] .group-title, html[data-template="agroforestry"] .group-title { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 600; color: var(--text); }
+html[data-template="water"] .name { font-size: clamp(2.4rem, 5.5vw, 3.8rem); font-weight: 600; margin-top: 0; }
+html[data-template="water"] .mode-toggle, html[data-template="water"] .design-switch,
+html[data-template="agroforestry"] .mode-toggle, html[data-template="agroforestry"] .design-switch { backdrop-filter: none; }
+
+/* Separator trails each role, so a wrapped line never starts with a dot */
+html:is([data-template="water"], [data-template="agroforestry"]) .roles li + li::before { content: none; }
+html:is([data-template="water"], [data-template="agroforestry"]) .roles li:not(:last-child)::after { content: '·'; margin: 0 0.55rem; color: var(--muted); }
+
+.feature-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 2rem; }
+.feature-head h2 { font-family: var(--font-head); font-size: 1.1rem; font-weight: 600; }
+.feature-head p { color: var(--muted); font-size: 0.88rem; }
+.hydro { position: relative; height: 230px; margin-top: 0.5rem; }
+.hydro svg { position: absolute; inset: 0 0 2rem; width: 100%; height: calc(100% - 2rem); }
+.hydro-fill { fill: var(--accent-soft); }
+.hydro-line { fill: none; stroke: var(--accent); stroke-width: 2; }
+.hydro circle { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+.hydro-years { position: absolute; inset: 0; display: flex; }
+.hydro-years button { position: relative; flex: 1; min-width: 0; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; }
+.hydro-years button:not(:disabled):hover { background: var(--accent-soft); }
+.hydro-years button:disabled { cursor: default; }
+.hydro-years b { position: absolute; left: 0; right: 0; font-size: 0.86rem; font-weight: 600; line-height: 1.4; color: var(--text); font-variant-numeric: tabular-nums; }
+.hydro-years span { position: absolute; left: 0; right: 0; bottom: 0.25rem; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.feature-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; margin: 1.1rem 0 3rem; }
+.feature-links button { padding: 0; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--accent); font-size: 0.9rem; font-weight: 500; text-align: left; }
+.feature-links button:hover { border-bottom-color: currentColor; }
+
+html[data-template="water"] .tabs {
+    position: sticky; top: 0; z-index: 20; min-width: 0; gap: 0 1.9rem; margin-bottom: 2.75rem;
+    background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax);
+    border-bottom: 1px solid var(--border);
+}
+html[data-template="water"] .tab { padding: 1.05rem 0 0.95rem; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+html[data-template="water"] .tab[aria-current="page"] { border-bottom-color: var(--accent); }
+html[data-template="water"] .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 3rem 2.5rem; }
+html[data-template="water"] .card { background: none; border: 0; border-radius: 0; overflow: visible; }
+html[data-template="water"] .card-media { border: 1px solid var(--border); border-radius: var(--radius); }
+html[data-template="water"] .card-body { padding: 1.1rem 0 0; }
+html[data-template="water"] .card-title { font-size: 1.25rem; }
+html[data-template="water"] .app-card .card-media, html[data-template="agroforestry"] .app-card .card-media { aspect-ratio: auto; padding: 1.6rem 1.25rem; }
+html[data-template="water"] .footer { margin-top: 4.5rem; padding: 1.75rem 0 2.75rem; border-top: 1px solid var(--border); }
+
+/* ======================================================================
+   AGROFORESTRY: planting plan beside the intro, side navigation below
+   ====================================================================== */
+html[data-template="agroforestry"] .shell {
+    max-width: 1280px; margin: 0 auto; padding: 0 1.5rem;
+    display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 3rem;
+    grid-template-areas: "hero hero plan" "tabs main main" "foot foot foot";
+}
+html[data-template="agroforestry"] .hero { grid-area: hero; padding: 7rem 0 4rem; align-self: center; }
+html[data-template="agroforestry"] .name { font-size: clamp(2.5rem, 4.6vw, 3.7rem); font-weight: 500; letter-spacing: -0.02em; margin-top: 0; }
+html[data-template="agroforestry"] .section-head h2, html[data-template="agroforestry"] .card-title { font-weight: 500; }
+html[data-template="agroforestry"] .feature { grid-area: plan; align-self: center; padding: 7rem 0 4rem; }
+.plan { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.plan-row { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); align-items: center; min-height: 3.7rem; }
+.plan-row + .plan-row { border-top: 2px dotted color-mix(in srgb, var(--soil) 45%, transparent); }
+.plan-label { padding: 0.5rem 0.5rem 0.5rem 1rem; border: 0; background: none; text-align: left; font-size: 0.82rem; font-weight: 500; line-height: 1.35; color: var(--text-2); }
+.plan-label:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.plan-trees { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; padding: 0.5rem 0.75rem 0.5rem 0; }
+.tree {
+    width: var(--s); height: var(--s); padding: 0; flex: none; border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: radial-gradient(circle, var(--accent) 0 2px, transparent 2.5px), color-mix(in srgb, var(--accent) 26%, var(--surface));
+    transition: background-color 0.2s;
+}
+.tree:hover, .tree:focus-visible { background-color: var(--accent); }
+.plan-key { margin-top: 0.8rem; font-size: 0.82rem; color: var(--muted); }
+html[data-template="agroforestry"] .viz-tip { white-space: normal; width: max-content; max-width: 16rem; }
+html[data-template="agroforestry"] .tabs { grid-area: tabs; position: sticky; top: 4.5rem; align-self: start; flex-direction: column; gap: 0.15rem; padding-top: 0.25rem; }
+html[data-template="agroforestry"] .tab { justify-content: space-between; padding: 0.55rem 0.8rem; border-radius: var(--radius-sm); }
+html[data-template="agroforestry"] .tab:hover { background: var(--chip-bg); }
+html[data-template="agroforestry"] .tab[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+html[data-template="agroforestry"] main { grid-area: main; min-width: 0; }
+html[data-template="agroforestry"] .footer { grid-area: foot; margin-top: 4rem; padding: 1.75rem 0 2.75rem; border-top: 1px solid var(--border); }
+html[data-template="agroforestry"] .site-controls { position: absolute; }
+.card.is-picked { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 1000px) {
+    html[data-template="agroforestry"] .shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "plan" "tabs" "main" "foot"; }
+    html[data-template="agroforestry"] .hero { padding: 6rem 0 2rem; }
+    html[data-template="agroforestry"] .feature { padding: 0 0 2.5rem; }
+    html[data-template="agroforestry"] .tabs { top: 0; z-index: 20; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; margin: 0 -1.5rem 2rem; padding: 0.5rem 1.5rem; background: var(--bg); border-bottom: 1px solid var(--border); }
+}
+@media (max-width: 1500px) {
+    html[data-template="water"] .tabs { padding-right: 17rem; }
+}
+@media (max-width: 960px) {
+    html[data-template="water"] .tabs { padding-right: 0; }
+    html[data-template="water"] .site-controls, html[data-template="agroforestry"] .site-controls { position: absolute; }
+}
+@media (max-width: 640px) {
+    html[data-template="water"] .tabs { flex-wrap: nowrap; overflow-x: auto; clip-path: none; box-shadow: none; margin-left: -1.5rem; margin-right: -1.5rem; padding: 0 1.5rem; }
+    .hydro-years span { font-size: 0.68rem; }
+    .plan-row { grid-template-columns: 7.5rem minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

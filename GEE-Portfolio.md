@@ -29,7 +29,7 @@ They cover the questions I am most often asked on climate, agriculture and disas
 ### Flood & disaster response
 
 #### SAR Flood Extent Mapping
-`sar_flood_mapping_east_africa.js` · Kenya · Somalia · Uganda · Ethiopia
+[`sar_flood_mapping_east_africa.js`](https://github.com/kngeno/gee-sar-flood-mapping-east-africa) · Kenya · Somalia · Uganda · Ethiopia
 
 All-weather flood mapping with Sentinel-1 radar, which sees through cloud during the rains. Compares a pre- and post-event backscatter composite and reports flood extent, exposed population and flooded cropland per country.
 
@@ -39,7 +39,7 @@ All-weather flood mapping with Sentinel-1 radar, which sees through cloud during
 - **SDGs:** 1 · 2 · 11 · 13 · 15
 
 #### Flood Damage Assessment: Kisumu County
-`kisumu_flood_mndwi.js` · Kisumu County, Kenya
+[`kisumu_flood_mndwi.js`](https://github.com/kngeno/gee-kisumu-flood-mndwi) · Kisumu County, Kenya
 
 Rapid flood damage assessment from cloud-masked Sentinel-2. MNDWI separates water; a Random Forest land cover map says what it flooded: cropland, built-up area or vegetation.
 
@@ -49,7 +49,7 @@ Rapid flood damage assessment from cloud-masked Sentinel-2. MNDWI separates wate
 - **SDGs:** 1 · 2 · 3 · 11 · 13
 
 #### Kenya Lakes Water Level Monitor
-`kenya_lake_monitor.js` · Victoria · Bogoria · Baringo · Naivasha · Nakuru · Elementaita · Turkana
+[`kenya_lake_monitor.js`](https://github.com/kngeno/gee-kenya-lake-monitor) · Victoria · Bogoria · Baringo · Naivasha · Nakuru · Elementaita · Turkana
 
 Tracks the swelling and recession of seven Rift Valley and Lake Victoria shorelines, and what the change touches: displaced population, inundated cropland and built-up land.
 
@@ -61,7 +61,7 @@ Tracks the swelling and recession of seven Rift Valley and Lake Victoria shoreli
 ### Climate & weather
 
 #### East Africa Weather Monitor & Advisory
-`east_africa_weather_monitor.js` · 10 countries, Kenya to Djibouti
+[`east_africa_weather_monitor.js`](https://github.com/kngeno/gee-east-africa-weather-monitor) · 10 countries, Kenya to Djibouti
 
 Monthly rainfall, land surface temperature and NDVI anomalies against a 2001–2020 baseline, turned into a three-level advisory for each of ten countries, with cross-country comparison charts.
 
@@ -71,7 +71,7 @@ Monthly rainfall, land surface temperature and NDVI anomalies against a 2001–2
 - **SDGs:** 1 · 2 · 11 · 13 · 15 · 17
 
 #### Agricultural Drought Monitor (VHI)
-`kenya_drought_vhi.js` · Any Kenya county
+[`kenya_drought_vhi.js`](https://github.com/kngeno/gee-kenya-drought-vhi) · Any Kenya county
 
 Kogan’s Vegetation Health Index for any county and year, classed from extreme drought to none, with time-series charts and an animation of the season.
 
@@ -81,7 +81,7 @@ Kogan’s Vegetation Health Index for any county and year, classed from extreme 
 - **SDGs:** 1 · 2 · 13 · 15
 
 #### Climate-Smart Agriculture Advisory
-`climate_smart_agriculture_advisory.js` · Kenya · Uganda · Tanzania · Ethiopia · Rwanda · Burundi
+[`climate_smart_agriculture_advisory.js`](https://github.com/kngeno/gee-climate-smart-agriculture-advisory) · Kenya · Uganda · Tanzania · Ethiopia · Rwanda · Burundi
 
 Turns rainfall onset, vegetation and temperature into planting advice a farmer can act on, for maize, beans, sorghum, wheat and millet, with a drought risk index and expected return on inputs.
 
@@ -93,7 +93,7 @@ Turns rainfall onset, vegetation and temperature into planting advice a farmer c
 ### Land, soil & restoration
 
 #### Soil Loss Estimation (RUSLE)
-`kenya_soil_loss_rusle.js` · Any Kenya county
+[`kenya_soil_loss_rusle.js`](https://github.com/kngeno/gee-kenya-soil-loss-rusle) · Any Kenya county
 
 All five RUSLE factors computed on the fly from global datasets, so soil-loss hotspots for conservation and restoration planning need no desktop GIS.
 
@@ -103,7 +103,7 @@ All five RUSLE factors computed on the fly from global datasets, so soil-loss ho
 - **SDGs:** 2 · 6 · 13 · 15
 
 #### Deforestation & Land Cover Change
-`deforestation_land_cover_change.js` · East African countries and Kenya counties
+[`deforestation_land_cover_change.js`](https://github.com/kngeno/gee-deforestation-land-cover-change) · East African countries and Kenya counties
 
 Annual forest loss from 2001 to 2023 with a carbon estimate, showing where and when loss accelerated for any country or Kenya county.
 
@@ -113,7 +113,7 @@ Annual forest loss from 2001 to 2023 with a carbon estimate, showing where and w
 - **SDGs:** 2 · 6 · 11 · 13 · 15
 
 #### Restoration Suitability & Carbon DST
-`restore_africa_kenya.js` · Any Kenya county
+[`restore_africa_kenya.js`](https://github.com/kngeno/gee-restore-africa-kenya) · Any Kenya county
 
 Site screening for the Restore Africa programme’s intervention types: agroforestry, silvopastoral systems and farmer-managed natural regeneration, with protected-area and recent-loss exclusions, then 20-year carbon and NPV projections.
 
@@ -123,7 +123,7 @@ Site screening for the Restore Africa programme’s intervention types: agrofore
 - **SDGs:** 1 · 2 · 8 · 13 · 15 · 17
 
 #### Rangeland & Pasture Health Monitor
-`rangeland_pasture_monitor.js` · Kenya · Uganda · Ethiopia · Tanzania · Somalia
+[`rangeland_pasture_monitor.js`](https://github.com/kngeno/gee-rangeland-pasture-monitor) · Kenya · Uganda · Ethiopia · Tanzania · Somalia
 
 A Rangeland Condition Index and carrying capacity (TLU/km²) for pastoral areas, classed Good, Fair, Poor or Crisis to support destocking and migration decisions.
 
@@ -135,7 +135,7 @@ A Rangeland Condition Index and carrying capacity (TLU/km²) for pastoral areas,
 ### Agriculture & food security
 
 #### Crop Area Estimation & Yield Prediction
-`kenya_crop_mapping.js` · Any Kenya county
+[`kenya_crop_mapping.js`](https://github.com/kngeno/gee-kenya-crop-mapping) · Any Kenya county
 
 Sentinel-2 crop type map for maize, beans, wheat, sorghum and tea, with area per crop and an in-season yield estimate, for every field rather than a survey sample.
 
@@ -145,7 +145,7 @@ Sentinel-2 crop type map for maize, beans, wheat, sorghum and tea, with area per
 - **SDGs:** 1 · 2 · 9 · 12 · 13
 
 #### Smallholder Farm Profitability & ROI
-`smallholder_farm_roi.js` · Any Kenya county
+[`smallholder_farm_roi.js`](https://github.com/kngeno/gee-smallholder-farm-roi) · Any Kenya county
 
 Satellite-informed farm budgets for seven crops. Farm size, input costs and prices are editable, and a sensitivity chart shows the NDVI level at which the season breaks even.
 
@@ -157,7 +157,7 @@ Satellite-informed farm budgets for seven crops. Farm size, input costs and pric
 ### Water & urban
 
 #### Water Access & Resource Monitor
-`water_access_monitor.js` · Kenya counties and East Africa
+[`water_access_monitor.js`](https://github.com/kngeno/gee-water-access-monitor) · Kenya counties and East Africa
 
 Surface water coverage and seasonality, the share of people living within 2 km of water, a rainfall trend and a water stress class, for WASH targeting and dryland water planning.
 
@@ -167,7 +167,7 @@ Surface water coverage and seasonality, the share of people living within 2 km o
 - **SDGs:** 1 · 2 · 3 · 6 · 11 · 13
 
 #### Urban Growth & Heat Island Monitor
-`urban_growth_heat_monitor.js` · 10 cities: Nairobi, Kampala, Addis Ababa, Dar es Salaam and more
+[`urban_growth_heat_monitor.js`](https://github.com/kngeno/gee-urban-growth-heat-monitor) · 10 cities: Nairobi, Kampala, Addis Ababa, Dar es Salaam and more
 
 Built-up extent by year, urban heat island intensity, green space ratio and population density for ten East African cities.
 
@@ -179,7 +179,7 @@ Built-up extent by year, urban heat island intensity, green space ratio and popu
 ### Impact monitoring
 
 #### SDG & ESG Impact Dashboard
-`sdg_impact_dashboard.js` · 10 East African countries
+[`sdg_impact_dashboard.js`](https://github.com/kngeno/gee-sdg-impact-dashboard) · 10 East African countries
 
 Combines satellite indicators into 0–100 scores for five SDGs for any country and year, as evidence for donor reporting and impact measurement.
 
@@ -239,7 +239,7 @@ Counted from the SDG alignment each script declares in its header.
 ## Running an app
 
 1. Sign in at [code.earthengine.google.com](https://code.earthengine.google.com) (a free Earth Engine account is needed).
-2. Create a new script, paste the app's `.js` file and click **Run**.
+2. Open the app's GitHub repository (linked under its name above), copy the `.js` file into a new script and click **Run**.
 3. Set the area and period in the side panel and run the analysis.
 4. Start exports from the **Tasks** tab; they land in Google Drive.
 

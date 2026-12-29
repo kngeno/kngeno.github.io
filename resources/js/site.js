@@ -2,7 +2,7 @@
     var root = document.documentElement;
     var params = new URLSearchParams(location.search);
     var template = root.dataset.template;
-    var DESIGNS = { atlas: 'Atlas · live maps', insight: 'Insight · dashboards', catalog: 'Catalog · data & sources' };
+    var DESIGNS = { atlas: 'Atlas · live maps', insight: 'Insight · dashboards', catalog: 'Catalog · data & sources', water: 'Water · rivers & flow', agroforestry: 'Agroforestry · trees & land' };
     var MAX_TAGS = 8;
     var $ = function (sel, el) { return (el || document).querySelector(sel); };
     var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
@@ -63,7 +63,7 @@
         var el = document.getElementById(ALIASES[id] || id);
         if (!el) return;
         var bar = $('.tabs'), off = 16;
-        if (bar && getComputedStyle(bar).position === 'sticky') off += bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 0);
+        if (bar && getComputedStyle(bar).position === 'sticky' && getComputedStyle(bar).flexDirection !== 'column') off += bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 0);
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: reduce ? 'auto' : 'smooth' });
     }
@@ -473,6 +473,94 @@
         }, { passive: true });
     }
 
+    // ==== WATER: projects per year drawn as a river hydrograph ====
+    function buildWater() {
+        var box = $('#feature');
+        var byYear = {};
+        expCards.forEach(function (c) { var y = endYear(c); if (y) byYear[y] = (byYear[y] || 0) + 1; });
+        var ys = Object.keys(byYear).map(Number), minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+        var data = [];
+        for (var y = minY; y <= maxY; y++) data.push({ y: y, n: byYear[y] || 0 });
+        var peak = Math.max.apply(null, data.map(function (d) { return d.n; }));
+        var waterBtn = $('[data-filter="water"]', expBar);
+        var waterApps = $$('.app-card').filter(function (c) { return c.dataset.sdgs.split(' ').indexOf('6') > -1; }).length;
+        box.setAttribute('aria-label', 'Projects delivered per year');
+        box.innerHTML = '<header class="feature-head"><h2>Flow of work, ' + minY + ' to ' + maxY + '</h2>'
+            + '<p>Projects completed each year, drawn as a river hydrograph. Select a year to see its projects.</p></header>'
+            + '<div class="hydro"><svg aria-hidden="true"></svg><div class="hydro-years">'
+            + data.map(function (d) {
+                return '<button type="button" data-year="' + d.y + '"' + (d.n ? '' : ' disabled') + ' aria-label="' + d.y + ': ' + d.n + (d.n === 1 ? ' project' : ' projects') + '"><b>' + d.n + '</b><span>' + d.y + '</span></button>';
+            }).join('') + '</div></div>'
+            + '<p class="feature-links"><button type="button" data-go="water">' + $('span', waterBtn).textContent + ' water resources projects</button>'
+            + '<button type="button" data-go="apps">' + waterApps + ' Earth Engine apps for clean water (SDG 6)</button></p>';
+        box.hidden = false;
+
+        var svg = $('svg', box), buttons = $$('.hydro-years button', box);
+        function draw() {
+            var w = svg.clientWidth, h = svg.clientHeight;
+            if (!w) return;
+            var step = w / data.length, top = 34, base = h - 2;
+            var pts = data.map(function (d, i) { return [step * (i + 0.5), base - (base - top) * (0.06 + 0.94 * d.n / peak)]; });
+            var all = [[0, pts[0][1]]].concat(pts, [[w, pts[pts.length - 1][1]]]);
+            // Horizontal control points keep the curve between neighbouring values
+            var line = 'M' + all[0].join(',');
+            for (var i = 1; i < all.length; i++) {
+                var a = all[i - 1], b = all[i], mx = (a[0] + b[0]) / 2;
+                line += 'C' + mx + ',' + a[1] + ' ' + mx + ',' + b[1] + ' ' + b[0] + ',' + b[1];
+            }
+            svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+            svg.innerHTML = '<path class="hydro-fill" d="' + line + 'V' + h + 'H0Z"/><path class="hydro-line" d="' + line + '"/>'
+                + pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5"/>'; }).join('');
+            buttons.forEach(function (b, i) { $('b', b).style.top = (pts[i][1] - 30) + 'px'; });
+        }
+        draw();
+        window.addEventListener('resize', draw);
+        buttons.forEach(function (b) {
+            b.addEventListener('click', function () {
+                filterExperienceBy('Completed ' + b.dataset.year, function (c) { return endYear(c) === +b.dataset.year; });
+            });
+        });
+        $('[data-go="water"]', box).addEventListener('click', function () { waterBtn.click(); goTo('work-portfolio'); });
+        $('[data-go="apps"]', box).addEventListener('click', function () { goTo('earth-engine'); });
+    }
+
+    // ==== AGROFORESTRY: planting plan, one canopy per project and one row per sector ====
+    function buildAgroforestry() {
+        var box = $('#feature');
+        var sectors = $$('.filter[data-filter]:not([data-filter="all"])', expBar);
+        var size = function (c) { return Math.round(Math.min(34, 14 + $$('.tag', c).length)); };
+        box.setAttribute('aria-label', 'Projects by sector');
+        box.innerHTML = '<div class="plan">' + sectors.map(function (b) {
+            var key = b.dataset.filter;
+            return '<div class="plan-row"><button type="button" class="plan-label" data-sector="' + key + '">' + esc(b.firstChild.textContent.trim()) + '</button><div class="plan-trees">'
+                + expCards.map(function (c, i) {
+                    if (c.dataset.cats.split(' ').indexOf(key) < 0) return '';
+                    var t = esc($('.card-title', c).textContent).replace(/"/g, '&quot;'), s = size(c);
+                    return '<button type="button" class="tree" data-card="' + i + '" style="--s:' + s + 'px" aria-label="' + t + '" data-tip="' + t.replace(/&/g, '&amp;') + '"></button>';
+                }).join('') + '</div></div>';
+        }).join('') + '</div><p class="plan-key">Each canopy is a project and each row a sector. Wider canopies carry more skills and tools. Select one to open it.</p>';
+        box.hidden = false;
+        bindTips(box);
+        $$('[data-sector]', box).forEach(function (b) {
+            b.addEventListener('click', function () { $('[data-filter="' + b.dataset.sector + '"]', expBar).click(); goTo('work-portfolio'); });
+        });
+        $$('.tree', box).forEach(function (b) {
+            b.addEventListener('click', function () {
+                var card = expCards[+b.dataset.card];
+                $('[data-filter="all"]', expBar).click();
+                history.pushState(null, '', '#work-portfolio');
+                show('work-portfolio', false);
+                if (tip) tip.hidden = true;
+                var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+                card.classList.add('is-picked');
+                setTimeout(function () { card.classList.remove('is-picked'); }, 3500);
+            });
+        });
+    }
+
+    if (template === 'water') buildWater();
+    if (template === 'agroforestry') buildAgroforestry();
     if (template === 'insight') buildBoard();
     if (template === 'catalog') buildCatalog();
     if (template === 'atlas') buildAtlas();
